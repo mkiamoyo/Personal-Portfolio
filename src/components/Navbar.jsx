@@ -29,10 +29,7 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
 
   const handleReplayIntro = () => {
     closeMenu()
-
-    if (onReplayIntro) {
-      onReplayIntro()
-    }
+    onReplayIntro?.()
   }
 
   return (
@@ -66,25 +63,12 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
       {/* NAVIGATION ACTIONS */}
       <div className="nav-actions">
 
-        {/* REPLAY CINEMATIC INTRO */}
-        <button
-          className="exit-toggle"
-          onClick={handleReplayIntro}
-          aria-label="Return to cinematic intro"
-          title="Replay Intro"
-          type="button"
-        >
-          <FiLogOut />
-        </button>
-
         {/* DARK / LIGHT MODE */}
         <button
           className="theme-toggle"
           onClick={toggleTheme}
           aria-label={
-            darkMode
-              ? 'Switch to light mode'
-              : 'Switch to dark mode'
+            darkMode ? 'Switch to light mode' : 'Switch to dark mode'
           }
           title={darkMode ? 'Light Mode' : 'Dark Mode'}
           type="button"
@@ -92,13 +76,22 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
           {darkMode ? <FiSun /> : <FiMoon />}
         </button>
 
+        {/* REPLAY INTRO / EXIT */}
+        <button
+          className="exit-toggle"
+          onClick={handleReplayIntro}
+          aria-label="Replay cinematic intro"
+          title="Replay Intro"
+          type="button"
+        >
+          <FiLogOut />
+        </button>
+
         {/* MOBILE MENU */}
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={
-            menuOpen ? 'Close navigation' : 'Open navigation'
-          }
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={menuOpen}
           aria-controls="navigation-links"
           type="button"

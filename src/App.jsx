@@ -25,21 +25,22 @@ function App() {
   }, [darkMode])
 
   const replayIntro = () => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
     setShowIntro(true)
   }
 
   return (
     <>
       {showIntro && (
-        <Intro onEnter={() => setShowIntro(false)} />
+        <Intro
+          onEnter={() => setShowIntro(false)}
+        />
       )}
 
       <div
-        className={`portfolio ${darkMode ? 'dark-mode' : 'light-mode'}`}
-        style={{
-          display: showIntro ? 'none' : 'block'
-        }}
+        className={`portfolio ${darkMode ? 'dark-mode' : 'light-mode'} ${
+          showIntro ? 'portfolio-hidden' : 'portfolio-visible'
+        }`}
       >
         <div className="aurora aurora-one"></div>
         <div className="aurora aurora-two"></div>
