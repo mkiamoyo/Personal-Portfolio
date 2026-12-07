@@ -646,38 +646,147 @@ section {
 ======================================== */
 
 .contact-form {
+  width: 100%;
   max-width: 550px;
   display: grid;
-  gap: 15px;
+  gap: 20px;
   margin-top: 35px;
 }
 
-.contact-form input,
-.contact-form textarea {
+/* FORM FIELD GROUPS */
+
+.form-field {
+  display: grid;
+  gap: 10px;
+}
+
+.form-field > label {
+  color: var(--aurora-green);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* TEXT, EMAIL, AND TEXTAREA */
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea,
+.contact-form select {
   width: 100%;
   padding: 15px;
-  color: white;
+  color: var(--white);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 7px;
   outline: none;
-  resize: vertical;
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.3s ease;
 }
+
+.contact-form textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+/* PLACEHOLDER */
 
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
   color: #8291A8;
 }
 
+/* SELECT OPTIONS */
+
+.contact-form select {
+  background-color: #0b192b;
+  cursor: pointer;
+}
+
+.contact-form select option {
+  background: #0b192b;
+  color: white;
+}
+
+/* FOCUS EFFECTS */
+
 .contact-form input:focus,
-.contact-form textarea:focus {
+.contact-form textarea:focus,
+.contact-form select:focus {
   border-color: var(--aurora-green);
   box-shadow: 0 0 0 2px rgba(72, 214, 176, 0.08);
 }
 
+/* RADIO BUTTONS */
+
+.form-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.form-options label,
+.checkbox-field label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.form-options input[type="radio"],
+.checkbox-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--apc-gold);
+  cursor: pointer;
+}
+
+/* CHECKBOX */
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-field label {
+  line-height: 1.6;
+}
+
+/* SUBMIT BUTTON */
+
 .contact-form button {
+  width: fit-content;
   border: none;
   cursor: pointer;
+  font-family: inherit;
+  transition: 0.3s ease;
+}
+
+.contact-form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(245, 184, 46, 0.15);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .contact-form {
+    gap: 17px;
+  }
+
+  .form-options {
+    gap: 18px;
+  }
+
+  .contact-form button {
+    width: 100%;
+    text-align: center;
+  }
 }
 
 /* ========================================

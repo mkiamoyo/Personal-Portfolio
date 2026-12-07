@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+
 import {
   FiSun,
   FiMoon,
@@ -7,58 +9,97 @@ import {
   FiLogOut
 } from 'react-icons/fi'
 
-function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
+import { useTheme } from '../context/ThemeContext'
+
+function Navbar({ onReplayIntro }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
+  const { darkMode, toggleTheme } = useTheme()
+  const location = useLocation()
+  const navigate = useNavigate()
+
   const links = [
-    { name: 'Home', id: 'home' },
-    { name: 'About', id: 'about' },
-    { name: 'Skills', id: 'skills' },
-    { name: 'Projects', id: 'projects' },
-    { name: 'Gallery', id: 'gallery' },
-    { name: 'Contact', id: 'contact' }
+    { name: 'Home', path: '/', id: 'home' },
+    { name: 'About', path: '/', id: 'about' },
+    { name: 'Skills', path: '/', id: 'skills' },
+    { name: 'Projects', path: '/', id: 'projects' },
+    { name: 'Gallery', path: '/gallery' },
+    { name: 'Contact', path: '/contact' }
   ]
 
-  const closeMenu = () => {
+  const closeMenu = useCallback(() => {
     setMenuOpen(false)
-  }
+  }, [])
 
-  const toggleTheme = () => {
-    setDarkMode(!darkMode)
+  const handleThemeToggle = useCallback(() => {
+    toggleTheme()
     closeMenu()
-  }
+  }, [toggleTheme, closeMenu])
 
-  const handleReplayIntro = () => {
+  const handleReplayIntro = useCallback(() => {
     closeMenu()
+
+    if (location.pathname !== '/') {
+      navigate('/')
+    }
+
     onReplayIntro?.()
-  }
+  }, [closeMenu, location.pathname, navigate, onReplayIntro])
+
+  const handleMenuToggle = useCallback(() => {
+    setMenuOpen(previous => !previous)
+  }, [])
+
+  const handleSectionNavigation = useCallback((id) => {
+    closeMenu()
+
+    if (location.pathname !== '/') {
+      navigate('/')
+
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({
+          behavior: 'smooth'
+        })
+      }, 100)
+    }
+  }, [closeMenu, location.pathname, navigate])
 
   return (
     <nav className="navbar">
 
       {/* LOGO */}
-      <a
-        href="#home"
+      <Link
+        to="/"
         className="nav-logo"
         onClick={closeMenu}
       >
         <span>MKI</span>
         <span className="nav-logo-gold">A</span>
-      </a>
+      </Link>
 
       {/* NAVIGATION LINKS */}
       <div
         id="navigation-links"
         className={`nav-links ${menuOpen ? 'active' : ''}`}
       >
-        {links.map((link) => (
-          <a
-            key={link.id}
-            href={`#${link.id}`}
-            onClick={closeMenu}
-          >
-            {link.name}
-          </a>
+        {links.map(link => (
+          link.path === '/' && link.id !== 'home' ? (
+            <a
+              key={link.id}
+              href={`/#${link.id}`}
+              onClick={() => handleSectionNavigation(link.id)}
+            >
+              {link.name}
+            </a>
+          ) : (
+            <Link
+              key={link.id}
+              to={link.path}
+              onClick={closeMenu}
+            >
+              {link.name}
+            </Link>
+          )
         ))}
       </div>
 
@@ -67,7 +108,7 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
 
         <button
           className="theme-toggle"
-          onClick={toggleTheme}
+          onClick={handleThemeToggle}
           aria-label={
             darkMode ? 'Switch to light mode' : 'Switch to dark mode'
           }
@@ -81,7 +122,7 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
           className="exit-toggle"
           onClick={handleReplayIntro}
           aria-label="Replay cinematic intro"
-          title="Exit"
+          title="Replay Intro"
           type="button"
         >
           <FiLogOut />
@@ -89,7 +130,7 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
 
         <button
           className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={handleMenuToggle}
           aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={menuOpen}
           aria-controls="navigation-links"
