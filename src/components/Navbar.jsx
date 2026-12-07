@@ -3,33 +3,57 @@ import { useState } from 'react'
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
-  const links = ['Home', 'About', 'Skills', 'Projects', 'Contact']
+  const links = [
+    { name: 'Home', id: 'home' },
+    { name: 'About', id: 'about' },
+    { name: 'Skills', id: 'skills' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'Contact', id: 'contact' }
+  ]
+
+  const closeMenu = () => {
+    setMenuOpen(false)
+  }
 
   return (
     <nav className="navbar">
-      <a href="#home" className="nav-logo">
+
+      {/* LOGO */}
+      <a
+        href="#home"
+        className="nav-logo"
+        onClick={closeMenu}
+      >
         MK<span>.</span>
       </a>
 
+      {/* MOBILE MENU BUTTON */}
       <button
-        className="menu-toggle"
+        className={`menu-toggle ${menuOpen ? 'active' : ''}`}
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle navigation"
+        aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+        aria-expanded={menuOpen}
+        aria-controls="navigation-links"
       >
         {menuOpen ? '✕' : '☰'}
       </button>
 
-      <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
+      {/* NAVIGATION LINKS */}
+      <div
+        id="navigation-links"
+        className={`nav-links ${menuOpen ? 'active' : ''}`}
+      >
         {links.map((link) => (
           <a
-            key={link}
-            href={`#${link.toLowerCase()}`}
-            onClick={() => setMenuOpen(false)}
+            key={link.id}
+            href={`#${link.id}`}
+            onClick={closeMenu}
           >
-            {link}
+            {link.name}
           </a>
         ))}
       </div>
+
     </nav>
   )
 }

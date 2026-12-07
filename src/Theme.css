@@ -1,0 +1,125 @@
+/* DARK MODE — DEFAULT */
+:root,
+[data-theme="dark"] {
+  --night: #050B18;
+  --white: #F4F7FC;
+  --muted: #A4B2C8;
+
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --border-color: rgba(255, 255, 255, 0.09);
+
+  --theme-navbar: rgba(5, 11, 24, 0.88);
+  --theme-section: #081426;
+  --theme-modal: #0b192b;
+
+  --theme-shadow: rgba(0, 0, 0, 0.25);
+}
+
+/* LIGHT MODE */
+
+[data-theme="light"] {
+  --night: #F4F7FC;
+  --white: #101C30;
+  --muted: #64748B;
+
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --border-color: rgba(0, 59, 112, 0.13);
+
+  --theme-navbar: rgba(244, 247, 252, 0.9);
+  --theme-section: #EAF0F8;
+  --theme-modal: #FFFFFF;
+
+  --theme-shadow: rgba(0, 35, 75, 0.08);
+}
+
+/* GLOBAL THEME TRANSITIONS */
+
+body,
+.portfolio,
+.navbar,
+.skill-card,
+.project-card,
+.about-intro,
+.about-info-card,
+.about-journey,
+.modal-content {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* LIGHT MODE BACKGROUND */
+
+[data-theme="light"] body {
+  background: var(--night);
+  color: var(--white);
+}
+
+[data-theme="light"] .portfolio {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #DCEBFA 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      #F4F7FC,
+      #EAF0F8 55%,
+      #F4F7FC
+    );
+}
+
+/* NAVBAR */
+
+[data-theme="light"] .navbar {
+  background: var(--theme-navbar);
+}
+
+[data-theme="light"] .nav-logo,
+[data-theme="light"] .hero h1,
+[data-theme="light"] .about-intro h3,
+[data-theme="light"] .project-card h3,
+[data-theme="light"] .skill-card h3 {
+  color: var(--white);
+}
+
+/* CARDS */
+
+[data-theme="light"] .skill-card,
+[data-theme="light"] .project-card,
+[data-theme="light"] .about-intro,
+[data-theme="light"] .about-info-card,
+[data-theme="light"] .about-journey {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+  box-shadow: 0 8px 25px var(--theme-shadow);
+}
+
+/* MODAL */
+
+[data-theme="light"] .modal-content {
+  background: var(--theme-modal);
+}
+
+[data-theme="light"] .modal-close {
+  color: var(--white);
+}
+
+/* MOBILE MENU */
+
+[data-theme="light"] .nav-links {
+  background: #F4F7FC;
+}
+
+[data-theme="light"] .nav-links a {
+  color: #475569;
+}
+
+/* INTRO REMAINS CINEMATIC DARK */
+
+.intro-screen {
+  color: #F4F7FC;
+}
