@@ -1,126 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-:root {
-  --apc-blue: #003B70;
-  --apc-gold: #F5B82E;
-  --night: #050B18;
-  --white: #F4F7FC;
-  --muted: #A4B2C8;
-  --aurora-green: #48D6B0;
-  --aurora-purple: #8B78E8;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--night);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-.portfolio {
-  min-height: 100vh;
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 50% 0%, #12365a 0%, transparent 50%),
-    linear-gradient(180deg, #050B18, #081426 55%, #050B18);
-}
-
-.aurora {
-  position: absolute;
-  width: 70vw;
-  height: 550px;
-  border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.13;
-  pointer-events: none;
-  z-index: -1;
-  animation: auroraFloat 12s ease-in-out infinite alternate;
-}
-
-.aurora-one {
-  background: #25D6A0;
-  top: 100px;
-  left: -25%;
-}
-
-.aurora-two {
-  background: #6556D9;
-  top: 400px;
-  right: -30%;
-  animation-delay: 3s;
-}
-
-.stars {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 20% 20%, white 99%, transparent),
-    radial-gradient(2px 2px at 70% 30%, white 99%, transparent),
-    radial-gradient(1px 1px at 40% 65%, white 99%, transparent),
-    radial-gradient(1px 1px at 85% 75%, white 99%, transparent);
-  background-size: 250px 250px;
-  opacity: 0.35;
-}
-
-section {
-  padding: 110px 8%;
-  position: relative;
-}
-
-.section-label {
-  color: var(--apc-gold);
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 12px;
-  margin-bottom: 15px;
-}
-
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  margin-bottom: 25px;
-}
-
-.gold-text {
-  color: var(--apc-gold);
-}
-
-button, a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  font-family: inherit;
-}
-
-@keyframes auroraFloat {
-  from {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  to {
-    transform: translate(100px, 50px) rotate(15deg);
-  }
-}
-
-@media (max-width: 768px) {
-  section {
-    padding: 80px 6%;
-  }
-}
-
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-
 /* ========================================
    1. GLOBAL VARIABLES
 ======================================== */
@@ -144,6 +23,10 @@ button {
   scroll-behavior: smooth;
 }
 
+html {
+  scroll-padding-top: 90px;
+}
+
 body {
   background: var(--night);
   color: var(--white);
@@ -151,14 +34,11 @@ body {
   overflow-x: hidden;
 }
 
-button,
-input,
-textarea {
+button, input, textarea {
   font-family: inherit;
 }
 
-button,
-a {
+button, a {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -170,7 +50,7 @@ a {
   min-height: 100vh;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   background:
     radial-gradient(ellipse at 50% 0%, #12365a 0%, transparent 50%),
     linear-gradient(180deg, #050B18, #081426 55%, #050B18);
@@ -225,7 +105,7 @@ a {
 }
 
 /* ========================================
-   3. SECTION DEFAULTS
+   3. GENERAL SECTION STYLES
 ======================================== */
 
 section {
@@ -297,8 +177,9 @@ section {
   justify-content: space-between;
   align-items: center;
   padding: 24px 8%;
-  background: rgba(5, 11, 24, 0.85);
+  background: rgba(5, 11, 24, 0.88);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -494,19 +375,167 @@ section {
 }
 
 @keyframes symbolFloat {
-  50% {
-    transform: translateY(-18px);
-  }
+  50% { transform: translateY(-18px); }
 }
 
 @keyframes rotateOrbit {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 /* ========================================
-   7. SKILLS AND PROJECTS
+   7. ABOUT SECTION
+======================================== */
+
+.about-subtitle {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: -12px;
+  margin-bottom: 45px;
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 35px;
+  align-items: stretch;
+}
+
+.about-intro,
+.about-info-card,
+.about-journey {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 35px;
+  backdrop-filter: blur(12px);
+  transition: 0.3s;
+}
+
+.about-intro:hover,
+.about-info-card:hover,
+.about-journey:hover {
+  border-color: rgba(72, 214, 176, 0.35);
+}
+
+.about-greeting,
+.about-card-label {
+  color: var(--aurora-green);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.about-intro h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--apc-gold);
+  margin-bottom: 22px;
+}
+
+.about-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+.about-quote {
+  margin-top: 30px;
+  padding: 18px 20px;
+  border-left: 2px solid var(--apc-gold);
+  background: rgba(245, 184, 46, 0.05);
+  color: var(--apc-gold);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.about-info-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-item {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item span {
+  display: block;
+  color: var(--aurora-green);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.info-item p {
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.about-journey {
+  margin-top: 30px;
+  position: relative;
+}
+
+.journey-item {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  padding-bottom: 30px;
+}
+
+.journey-item:last-child {
+  padding-bottom: 0;
+}
+
+.journey-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 15px;
+  width: 1px;
+  height: calc(100% - 10px);
+  background: rgba(72, 214, 176, 0.3);
+}
+
+.journey-dot {
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--apc-gold);
+  margin-top: 4px;
+  box-shadow: 0 0 12px rgba(245, 184, 46, 0.4);
+}
+
+.journey-item span {
+  color: var(--aurora-green);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.journey-item h4 {
+  color: var(--white);
+  font-size: 16px;
+  margin: 8px 0;
+  font-weight: 600;
+}
+
+.journey-item p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   8. SKILLS AND PROJECTS
 ======================================== */
 
 .skills-grid,
@@ -556,6 +585,10 @@ section {
   border-radius: 5px;
 }
 
+/* ========================================
+   9. PROJECTS
+======================================== */
+
 .project-icon {
   font-size: 30px;
   color: var(--apc-gold);
@@ -583,7 +616,7 @@ section {
 }
 
 /* ========================================
-   8. CONTACT FORM
+   10. CONTACT FORM
 ======================================== */
 
 .contact-form {
@@ -601,7 +634,6 @@ section {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 7px;
-  font-family: inherit;
   outline: none;
   resize: vertical;
 }
@@ -623,7 +655,7 @@ section {
 }
 
 /* ========================================
-   9. MODAL
+   11. MODAL
 ======================================== */
 
 .modal-overlay {
@@ -670,7 +702,7 @@ section {
 }
 
 /* ========================================
-   10. FOOTER
+   12. FOOTER
 ======================================== */
 
 .footer {
@@ -687,10 +719,14 @@ section {
 }
 
 /* ========================================
-   11. RESPONSIVE DESIGN
+   13. RESPONSIVE DESIGN
 ======================================== */
 
 @media (max-width: 900px) {
+  .about-container {
+    grid-template-columns: 1fr;
+  }
+
   .skills-grid,
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -756,6 +792,12 @@ section {
     font-size: 9px;
     gap: 6px;
   }
+
+  .about-intro,
+  .about-info-card,
+  .about-journey {
+    padding: 25px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -788,7 +830,7 @@ section {
 }
 
 /* ========================================
-   12. ACCESSIBILITY
+   14. ACCESSIBILITY
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
