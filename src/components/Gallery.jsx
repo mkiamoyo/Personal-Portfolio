@@ -51,6 +51,16 @@ function Gallery() {
       id: 10,
       title: 'Inspiration',
       image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800'
+    },
+    {
+      id: 11,
+      title: 'Serenity',
+      image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800'
+    },
+    {
+      id: 12,
+      title: 'New Beginnings',
+      image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800'
     }
   ]
 
