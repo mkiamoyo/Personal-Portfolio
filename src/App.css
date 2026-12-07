@@ -119,7 +119,175 @@ button {
 }
 
 
-/* NAVBAR */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* ========================================
+   1. GLOBAL VARIABLES
+======================================== */
+
+:root {
+  --apc-blue: #003B70;
+  --apc-gold: #F5B82E;
+  --night: #050B18;
+  --white: #F4F7FC;
+  --muted: #A4B2C8;
+  --aurora-green: #48D6B0;
+  --aurora-purple: #8B78E8;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --border-color: rgba(255, 255, 255, 0.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--night);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+   2. MAIN BACKGROUND / NORTHERN LIGHTS
+======================================== */
+
+.portfolio {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, #12365a 0%, transparent 50%),
+    linear-gradient(180deg, #050B18, #081426 55%, #050B18);
+}
+
+.aurora {
+  position: absolute;
+  width: 70vw;
+  height: 550px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: -1;
+  animation: auroraFloat 12s ease-in-out infinite alternate;
+}
+
+.aurora-one {
+  background: #25D6A0;
+  top: 100px;
+  left: -25%;
+}
+
+.aurora-two {
+  background: #6556D9;
+  top: 400px;
+  right: -30%;
+  animation-delay: 3s;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 20% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 70% 30%, white 99%, transparent),
+    radial-gradient(1px 1px at 40% 65%, white 99%, transparent),
+    radial-gradient(1px 1px at 85% 75%, white 99%, transparent);
+  background-size: 250px 250px;
+  opacity: 0.35;
+}
+
+@keyframes auroraFloat {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(100px, 50px) rotate(15deg);
+  }
+}
+
+/* ========================================
+   3. SECTION DEFAULTS
+======================================== */
+
+section {
+  padding: 110px 8%;
+  position: relative;
+  scroll-margin-top: 85px;
+}
+
+.section-label {
+  color: var(--apc-gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  margin-bottom: 25px;
+}
+
+.gold-text {
+  color: var(--apc-gold);
+}
+
+.hero-description {
+  max-width: 550px;
+  line-height: 1.9;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ========================================
+   4. LEGACY BADGE
+======================================== */
+
+.legacy-badge {
+  position: relative;
+  z-index: 101;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(0, 59, 112, 0.25);
+  border-bottom: 1px solid rgba(245, 184, 46, 0.2);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.badge-icon,
+.badge-divider {
+  color: var(--apc-gold);
+}
+
+/* ========================================
+   5. NAVBAR
+======================================== */
 
 .navbar {
   position: sticky;
@@ -129,9 +297,9 @@ button {
   justify-content: space-between;
   align-items: center;
   padding: 24px 8%;
-  background: rgba(5, 11, 24, 0.75);
+  background: rgba(5, 11, 24, 0.85);
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .nav-logo {
@@ -171,7 +339,9 @@ button {
   cursor: pointer;
 }
 
-/* HERO */
+/* ========================================
+   6. HERO SECTION
+======================================== */
 
 .hero {
   min-height: 90vh;
@@ -182,6 +352,7 @@ button {
 
 .hero-content {
   max-width: 760px;
+  position: relative;
   z-index: 2;
 }
 
@@ -221,13 +392,6 @@ button {
   padding: 0 8px;
 }
 
-.hero-description {
-  max-width: 550px;
-  line-height: 1.9;
-  color: var(--muted);
-  font-size: 15px;
-}
-
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -237,6 +401,7 @@ button {
 
 .btn-primary,
 .btn-outline {
+  display: inline-block;
   padding: 14px 24px;
   border-radius: 6px;
   text-decoration: none;
@@ -257,7 +422,7 @@ button {
 
 .btn-outline {
   color: white;
-  border: 1px solid rgba(255,255,255,0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .btn-outline:hover {
@@ -295,13 +460,13 @@ button {
 .hero-symbol {
   font-size: 110px;
   color: var(--apc-gold);
-  text-shadow: 0 0 60px rgba(245,184,46,0.5);
+  text-shadow: 0 0 60px rgba(245, 184, 46, 0.5);
   animation: symbolFloat 5s ease-in-out infinite;
 }
 
 .orbit {
   position: absolute;
-  border: 1px solid rgba(72,214,176,0.3);
+  border: 1px solid rgba(72, 214, 176, 0.3);
   border-radius: 50%;
   width: 100%;
   height: 100%;
@@ -311,8 +476,7 @@ button {
 .orbit-two {
   width: 75%;
   height: 130%;
-  border-color: rgba(139,120,232,0.3);
-  transform: rotate(45deg);
+  border-color: rgba(139, 120, 232, 0.3);
 }
 
 .scroll-indicator {
@@ -330,16 +494,219 @@ button {
 }
 
 @keyframes symbolFloat {
-  50% { transform: translateY(-18px); }
+  50% {
+    transform: translateY(-18px);
+  }
 }
 
 @keyframes rotateOrbit {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* MOBILE */
+/* ========================================
+   7. SKILLS AND PROJECTS
+======================================== */
+
+.skills-grid,
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.skill-card,
+.project-card {
+  min-width: 0;
+  padding: 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.skill-card:hover,
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--aurora-green);
+  background: rgba(72, 214, 176, 0.06);
+}
+
+.skill-card h3,
+.project-card h3 {
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+}
+
+.skill-tags,
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tags span,
+.project-tech span {
+  padding: 7px 12px;
+  font-size: 12px;
+  color: var(--aurora-green);
+  background: rgba(72, 214, 176, 0.08);
+  border-radius: 5px;
+}
+
+.project-icon {
+  font-size: 30px;
+  color: var(--apc-gold);
+  margin-bottom: 20px;
+}
+
+.project-card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.project-button {
+  margin-top: 22px;
+  background: none;
+  border: none;
+  color: var(--apc-gold);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.project-button:hover {
+  color: var(--aurora-green);
+}
+
+/* ========================================
+   8. CONTACT FORM
+======================================== */
+
+.contact-form {
+  max-width: 550px;
+  display: grid;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  color: white;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #8291A8;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--aurora-green);
+  box-shadow: 0 0 0 2px rgba(72, 214, 176, 0.08);
+}
+
+.contact-form button {
+  border: none;
+  cursor: pointer;
+}
+
+/* ========================================
+   9. MODAL
+======================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  padding: 35px;
+  border: 1px solid rgba(72, 214, 176, 0.3);
+  border-radius: 14px;
+  background: #0b192b;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+  color: var(--apc-gold);
+  font-family: 'Playfair Display', serif;
+}
+
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-content p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ========================================
+   10. FOOTER
+======================================== */
+
+.footer {
+  text-align: center;
+  padding: 30px 6%;
+  border-top: 1px solid var(--border-color);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.footer p:last-child {
+  color: var(--aurora-green);
+}
+
+/* ========================================
+   11. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+  .skills-grid,
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-decoration {
+    right: 3%;
+    opacity: 0.5;
+  }
+}
 
 @media (max-width: 768px) {
+  section {
+    padding: 80px 6%;
+  }
+
   .navbar {
     padding: 18px 6%;
   }
@@ -358,6 +725,7 @@ button {
     background: #081426;
     flex-direction: column;
     gap: 25px;
+    border-bottom: 1px solid var(--border-color);
   }
 
   .nav-links.active {
@@ -371,18 +739,64 @@ button {
   .hero-decoration {
     right: -120px;
     top: 15%;
-    opacity: 0.25;
+    opacity: 0.2;
     transform: scale(0.7);
   }
 
   .hero-content {
     position: relative;
   }
+
+  .skills-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legacy-badge {
+    font-size: 9px;
+    gap: 6px;
+  }
 }
 
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(2.7rem, 12vw, 3.5rem);
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-buttons a {
+    text-align: center;
+  }
+
+  .hero-decoration {
+    right: -170px;
+    opacity: 0.15;
+  }
+
+  .skill-card,
+  .project-card {
+    padding: 22px;
+  }
+
+  .modal-content {
+    padding: 28px 22px;
+  }
+}
+
+/* ========================================
+   12. ACCESSIBILITY
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }

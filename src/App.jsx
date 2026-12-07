@@ -5,6 +5,8 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import LegacyBadge from './components/LegacyBadge'
+
 import './App.css'
 
 function App() {
@@ -13,6 +15,8 @@ function App() {
       <div className="aurora aurora-one"></div>
       <div className="aurora aurora-two"></div>
       <div className="stars"></div>
+
+      <LegacyBadge />
 
       <Navbar />
 
