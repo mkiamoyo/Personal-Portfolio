@@ -830,9 +830,423 @@ section {
 }
 
 /* ========================================
-   14. ACCESSIBILITY
+   14. CINEMATIC INTRO — MKIA
 ======================================== */
 
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 40%, #102b43 0%, transparent 55%),
+    linear-gradient(135deg, #030813, #081426 55%, #050b18);
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro-screen.intro-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* STARS */
+
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 75% 15%, white 99%, transparent),
+    radial-gradient(1px 1px at 45% 60%, white 99%, transparent),
+    radial-gradient(2px 2px at 85% 80%, white 99%, transparent),
+    radial-gradient(1px 1px at 25% 85%, white 99%, transparent);
+  background-size: 250px 250px;
+  opacity: 0.45;
+  animation: introStarGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes introStarGlow {
+  from { opacity: 0.2; }
+  to { opacity: 0.6; }
+}
+
+/* NORTHERN LIGHTS */
+
+.intro-aurora {
+  position: absolute;
+  width: 65vw;
+  height: 55vh;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: -1;
+  animation: introAuroraFloat 12s ease-in-out infinite alternate;
+}
+
+.intro-aurora-one {
+  background: #25d6a0;
+  top: -15%;
+  left: -15%;
+}
+
+.intro-aurora-two {
+  background: #7560dc;
+  bottom: -20%;
+  right: -15%;
+  animation-delay: 3s;
+}
+
+@keyframes introAuroraFloat {
+  from {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  to {
+    transform: translate(80px, 40px) rotate(15deg) scale(1.2);
+  }
+}
+
+/* FLOATING PARTICLES */
+
+.intro-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.intro-particles span {
+  position: absolute;
+  bottom: -20px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #48d6b0;
+  box-shadow: 0 0 12px #48d6b0;
+  opacity: 0;
+  animation: introParticle 9s linear infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+
+@keyframes introParticle {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.5; }
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* MAIN CONTENT */
+
+.intro-content {
+  width: 90%;
+  max-width: 750px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.intro-content.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro-eyebrow {
+  color: var(--apc-gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 35px;
+}
+
+/* LOGO */
+
+.intro-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 12vw, 115px);
+  font-weight: 700;
+  letter-spacing: -5px;
+  line-height: 1;
+  color: #f4f7fc;
+  text-shadow: 0 0 35px rgba(245, 184, 46, 0.15);
+}
+
+.intro-logo-gold {
+  color: var(--apc-gold);
+  text-shadow: 0 0 35px rgba(245, 184, 46, 0.4);
+}
+
+.intro-line {
+  width: 70px;
+  height: 1px;
+  background: var(--apc-gold);
+  margin: 25px auto;
+  box-shadow: 0 0 12px var(--apc-gold);
+}
+
+/* NAME */
+
+.intro-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 5vw, 42px);
+  line-height: 1.35;
+  color: var(--white);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.intro-content h1 span {
+  color: var(--apc-gold);
+}
+
+.intro-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 20px;
+  letter-spacing: 1px;
+}
+
+/* ENTER BUTTON */
+
+.intro-enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+  padding: 16px 30px;
+  background: rgba(245, 184, 46, 0.08);
+  border: 1px solid rgba(245, 184, 46, 0.65);
+  border-radius: 3px;
+  color: var(--apc-gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+
+.intro-enter:hover {
+  background: var(--apc-gold);
+  color: #07111e;
+  box-shadow: 0 0 35px rgba(245, 184, 46, 0.25);
+  transform: translateY(-4px);
+}
+
+.intro-arrow {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.intro-enter:hover .intro-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* SKIP INTRO */
+
+.intro-skip {
+  display: block;
+  margin: 22px auto 0;
+  padding: 8px 15px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.intro-skip:hover {
+  color: var(--aurora-green);
+}
+
+/* FOOTER */
+
+.intro-footer {
+  position: absolute;
+  bottom: 30px;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(164, 178, 200, 0.5);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .intro-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .intro-logo {
+    letter-spacing: -3px;
+  }
+
+  .intro-description {
+    font-size: 12px;
+  }
+
+  .intro-enter {
+    padding: 14px 22px;
+    font-size: 10px;
+  }
+
+  .intro-footer {
+    left: 6%;
+    right: 6%;
+    bottom: 20px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .intro-aurora {
+    width: 100vw;
+    filter: blur(80px);
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen *,
+  .intro-screen *::before,
+  .intro-screen *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ========================================
+   ADDITIONAL POLISH — RESPONSIVE & ANIMATION
+======================================== */
+
+/* Smooth page transitions */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Better card interactions */
+.skill-card,
+.project-card,
+.about-intro,
+.about-info-card,
+.about-journey {
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Improved button interactions */
+.btn-primary,
+.btn-outline,
+.intro-enter {
+  transition: all 0.35s ease;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--apc-gold);
+  outline-offset: 5px;
+}
+
+/* Intro screen viewport adjustment */
+.intro-screen {
+  min-height: 100svh;
+  padding:
+    max(25px, env(safe-area-inset-top))
+    20px
+    max(65px, env(safe-area-inset-bottom));
+}
+
+/* Keep intro content centered */
+.intro-content {
+  margin: auto;
+}
+
+/* Better mobile hero */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 85svh;
+    padding-top: 70px;
+    padding-bottom: 90px;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .intro-content {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .intro-content h1 {
+    font-size: clamp(24px, 7vw, 36px);
+  }
+
+  .intro-logo {
+    font-size: clamp(58px, 16vw, 90px);
+  }
+
+  .intro-footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+  .intro-eyebrow {
+    letter-spacing: 2px;
+  }
+
+  .intro-description {
+    font-size: 11px;
+  }
+
+  .intro-enter {
+    width: 100%;
+    max-width: 260px;
+    gap: 12px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
