@@ -1,6 +1,13 @@
 import { useState } from 'react'
+import {
+  FiSun,
+  FiMoon,
+  FiMenu,
+  FiX,
+  FiArrowUpRight
+} from 'react-icons/fi'
 
-function Navbar() {
+function Navbar({ darkMode, setDarkMode }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const links = [
@@ -15,6 +22,11 @@ function Navbar() {
     setMenuOpen(false)
   }
 
+  const toggleTheme = () => {
+    setDarkMode(!darkMode)
+    closeMenu()
+  }
+
   return (
     <nav className="navbar">
 
@@ -26,17 +38,6 @@ function Navbar() {
       >
         MK<span>.</span>
       </a>
-
-      {/* MOBILE MENU BUTTON */}
-      <button
-        className={`menu-toggle ${menuOpen ? 'active' : ''}`}
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-        aria-expanded={menuOpen}
-        aria-controls="navigation-links"
-      >
-        {menuOpen ? '✕' : '☰'}
-      </button>
 
       {/* NAVIGATION LINKS */}
       <div
@@ -52,6 +53,36 @@ function Navbar() {
             {link.name}
           </a>
         ))}
+      </div>
+
+      {/* NAVIGATION ACTIONS */}
+      <div className="nav-actions">
+
+        {/* DARK / LIGHT MODE */}
+        <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={
+            darkMode ? 'Switch to light mode' : 'Switch to dark mode'
+          }
+          title={darkMode ? 'Light Mode' : 'Dark Mode'}
+          type="button"
+        >
+          {darkMode ? <FiSun /> : <FiMoon />}
+        </button>
+
+        {/* MOBILE MENU */}
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          aria-controls="navigation-links"
+          type="button"
+        >
+          {menuOpen ? <FiX /> : <FiMenu />}
+        </button>
+
       </div>
 
     </nav>

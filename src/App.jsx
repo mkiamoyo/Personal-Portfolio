@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 import Intro from './components/Intro'
 import Navbar from './components/Navbar'
@@ -15,31 +15,33 @@ import './Theme.css'
 
 function App() {
   const [showIntro, setShowIntro] = useState(true)
+  const [darkMode, setDarkMode] = useState(true)
 
-  const handleEnter = () => {
-    setShowIntro(false)
-  }
+  useEffect(() => {
+    document.documentElement.setAttribute(
+      'data-theme',
+      darkMode ? 'dark' : 'light'
+    )
+  }, [darkMode])
 
   return (
     <>
-      {/* CINEMATIC INTRO */}
       {showIntro && (
-        <Intro onEnter={handleEnter} />
+        <Intro onEnter={() => setShowIntro(false)} />
       )}
 
-      {/* MAIN PORTFOLIO */}
-      <div className="portfolio">
-
-        {/* BACKGROUND EFFECTS */}
+      <div className={`portfolio ${darkMode ? 'dark-mode' : 'light-mode'}`}>
         <div className="aurora aurora-one"></div>
         <div className="aurora aurora-two"></div>
         <div className="stars"></div>
 
-        {/* HEADER */}
         <LegacyBadge />
-        <Navbar />
 
-        {/* MAIN CONTENT */}
+        <Navbar
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+        />
+
         <main>
           <Hero />
           <About />
@@ -48,9 +50,7 @@ function App() {
           <Contact />
         </main>
 
-        {/* FOOTER */}
         <Footer />
-
       </div>
     </>
   )
