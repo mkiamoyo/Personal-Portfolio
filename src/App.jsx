@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useState, useCallback } from 'react'
+import { useTheme } from './context/ThemeContext'
 
 import Intro from './components/Intro'
 import Navbar from './components/Navbar'
@@ -17,23 +18,15 @@ import './Theme.css'
 function App() {
   const [showIntro, setShowIntro] = useState(true)
   const [showPortfolio, setShowPortfolio] = useState(false)
-  const [darkMode, setDarkMode] = useState(true)
 
-  useEffect(() => {
-    document.documentElement.setAttribute(
-      'data-theme',
-      darkMode ? 'dark' : 'light'
-    )
-  }, [darkMode])
+  const { darkMode, toggleTheme } = useTheme()
 
-  // ENTER PORTFOLIO
-  const enterPortfolio = () => {
+  const enterPortfolio = useCallback(() => {
     setShowIntro(false)
     setShowPortfolio(true)
-  }
+  }, [])
 
-  // REPLAY CINEMATIC INTRO
-  const replayIntro = () => {
+  const replayIntro = useCallback(() => {
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
@@ -41,16 +34,14 @@ function App() {
 
     setShowIntro(true)
     setShowPortfolio(false)
-  }
+  }, [])
 
   return (
     <>
-      {/* CINEMATIC INTRO */}
       {showIntro && (
         <Intro onEnter={enterPortfolio} />
       )}
 
-      {/* MAIN PORTFOLIO */}
       <div
         className={`portfolio ${
           darkMode ? 'dark-mode' : 'light-mode'
@@ -60,23 +51,18 @@ function App() {
             : 'portfolio-hidden'
         }`}
       >
-
-        {/* BACKGROUND EFFECTS */}
         <div className="aurora aurora-one"></div>
         <div className="aurora aurora-two"></div>
         <div className="stars"></div>
 
-        {/* LEGACY BADGE */}
         <LegacyBadge />
 
-        {/* NAVBAR */}
         <Navbar
           darkMode={darkMode}
-          setDarkMode={setDarkMode}
+          setDarkMode={toggleTheme}
           onReplayIntro={replayIntro}
         />
 
-        {/* PORTFOLIO SECTIONS */}
         <main>
           <Hero />
           <About />
@@ -86,9 +72,7 @@ function App() {
           <Contact />
         </main>
 
-        {/* FOOTER */}
         <Footer />
-
       </div>
     </>
   )
