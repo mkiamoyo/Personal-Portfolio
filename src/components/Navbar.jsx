@@ -81,7 +81,7 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
           className="exit-toggle"
           onClick={handleReplayIntro}
           aria-label="Replay cinematic intro"
-          title="Replay Intro"
+          title="Exit"
           type="button"
         >
           <FiLogOut />
