@@ -4,10 +4,10 @@ import {
   FiMoon,
   FiMenu,
   FiX,
-  FiArrowUpRight
+  FiLogOut
 } from 'react-icons/fi'
 
-function Navbar({ darkMode, setDarkMode }) {
+function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const links = [
@@ -27,6 +27,14 @@ function Navbar({ darkMode, setDarkMode }) {
     closeMenu()
   }
 
+  const handleReplayIntro = () => {
+    closeMenu()
+
+    if (onReplayIntro) {
+      onReplayIntro()
+    }
+  }
+
   return (
     <nav className="navbar">
 
@@ -36,7 +44,7 @@ function Navbar({ darkMode, setDarkMode }) {
         className="nav-logo"
         onClick={closeMenu}
       >
-        MK<span>.</span>
+        MKI<span>.</span>
       </a>
 
       {/* NAVIGATION LINKS */}
@@ -58,12 +66,25 @@ function Navbar({ darkMode, setDarkMode }) {
       {/* NAVIGATION ACTIONS */}
       <div className="nav-actions">
 
+        {/* REPLAY CINEMATIC INTRO */}
+        <button
+          className="exit-toggle"
+          onClick={handleReplayIntro}
+          aria-label="Return to cinematic intro"
+          title="Replay Intro"
+          type="button"
+        >
+          <FiLogOut />
+        </button>
+
         {/* DARK / LIGHT MODE */}
         <button
           className="theme-toggle"
           onClick={toggleTheme}
           aria-label={
-            darkMode ? 'Switch to light mode' : 'Switch to dark mode'
+            darkMode
+              ? 'Switch to light mode'
+              : 'Switch to dark mode'
           }
           title={darkMode ? 'Light Mode' : 'Dark Mode'}
           type="button"
@@ -75,7 +96,9 @@ function Navbar({ darkMode, setDarkMode }) {
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-label={
+            menuOpen ? 'Close navigation' : 'Open navigation'
+          }
           aria-expanded={menuOpen}
           aria-controls="navigation-links"
           type="button"

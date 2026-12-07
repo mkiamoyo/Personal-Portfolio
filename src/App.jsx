@@ -24,13 +24,23 @@ function App() {
     )
   }, [darkMode])
 
+  const replayIntro = () => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    setShowIntro(true)
+  }
+
   return (
     <>
       {showIntro && (
         <Intro onEnter={() => setShowIntro(false)} />
       )}
 
-      <div className={`portfolio ${darkMode ? 'dark-mode' : 'light-mode'}`}>
+      <div
+        className={`portfolio ${darkMode ? 'dark-mode' : 'light-mode'}`}
+        style={{
+          display: showIntro ? 'none' : 'block'
+        }}
+      >
         <div className="aurora aurora-one"></div>
         <div className="aurora aurora-two"></div>
         <div className="stars"></div>
@@ -40,6 +50,7 @@ function App() {
         <Navbar
           darkMode={darkMode}
           setDarkMode={setDarkMode}
+          onReplayIntro={replayIntro}
         />
 
         <main>
