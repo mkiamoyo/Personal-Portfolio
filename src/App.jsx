@@ -15,6 +15,7 @@ import './Theme.css'
 
 function App() {
   const [showIntro, setShowIntro] = useState(true)
+  const [showPortfolio, setShowPortfolio] = useState(false)
   const [darkMode, setDarkMode] = useState(true)
 
   useEffect(() => {
@@ -24,22 +25,28 @@ function App() {
     )
   }, [darkMode])
 
+  const enterPortfolio = () => {
+    setShowIntro(false)
+    setShowPortfolio(true)
+  }
+
   const replayIntro = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
     setShowIntro(true)
+    setShowPortfolio(false)
   }
 
   return (
     <>
       {showIntro && (
-        <Intro
-          onEnter={() => setShowIntro(false)}
-        />
+        <Intro onEnter={enterPortfolio} />
       )}
 
       <div
-        className={`portfolio ${darkMode ? 'dark-mode' : 'light-mode'} ${
-          showIntro ? 'portfolio-hidden' : 'portfolio-visible'
+        className={`portfolio ${
+          darkMode ? 'dark-mode' : 'light-mode'
+        } ${
+          showPortfolio ? 'portfolio-visible' : 'portfolio-hidden'
         }`}
       >
         <div className="aurora aurora-one"></div>

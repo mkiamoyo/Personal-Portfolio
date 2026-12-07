@@ -1504,25 +1504,33 @@ a:focus-visible {
 ======================================== */
 
 .portfolio {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.8s ease,
+    visibility 0s linear 0.8s;
+}
+
+.portfolio.portfolio-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 
   transition:
-    opacity 0.7s ease,
-    visibility 0.7s ease;
+    opacity 0.8s ease,
+    visibility 0s linear 0s;
 }
 
-.portfolio-hidden {
+.portfolio.portfolio-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-}
 
-.portfolio-visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
+  transition:
+    opacity 0.8s ease,
+    visibility 0s linear 0.8s;
 }
 
 
