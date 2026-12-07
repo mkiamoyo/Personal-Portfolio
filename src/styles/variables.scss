@@ -1,14 +1,54 @@
+// ========================================
+// APC BRAND COLORS
+// ========================================
+
 $apc-blue: #003366;
 $apc-gold: #F2A900;
 
+// ========================================
+// BACKGROUND COLORS
+// ========================================
+
 $night: #050B18;
+$dark-blue: #081426;
 $white: #F4F7FC;
 $muted: #A4B2C8;
+
+// ========================================
+// ACCENT COLORS
+// ========================================
+
+$aurora-green: #48D6B0;
+$aurora-purple: #8B78E8;
+
+// ========================================
+// CARD STYLES
+// ========================================
+
+$card-bg: rgba(255, 255, 255, 0.04);
+$border-color: rgba(255, 255, 255, 0.09);
+
+$border-radius: 14px;
+$card-padding: 28px;
+
+// ========================================
+// TYPOGRAPHY
+// ========================================
 
 $font-primary: 'DM Sans', sans-serif;
 $font-heading: 'Playfair Display', serif;
 
-$transition-default: 0.3s ease;
+// ========================================
+// TRANSITIONS
+// ========================================
 
-$border-radius: 14px;
-$card-padding: 28px;
+$transition-default: 0.3s ease;
+$transition-smooth: 0.5s ease;
+
+// ========================================
+// RESPONSIVE BREAKPOINTS
+// ========================================
+
+$mobile: 480px;
+$tablet: 768px;
+$desktop: 1024px;
