@@ -78,7 +78,6 @@ function About() {
           <div className="journey-dot"></div>
           <div>
             <span>SENIOR HIGH SCHOOL</span>
-            <h2>Science, Technology, Engineering, and Mathematics.</h2>
             <h4>Balayan Senior High School</h4>
             <p>Balayan, Batangas</p>
           </div>
@@ -88,7 +87,6 @@ function About() {
           <div className="journey-dot" aria-hidden="true"></div>
           <div>
             <span>COLLEGE (Currently pursuing)</span>
-            <h2>Bachelor of Science in Information Technology</h2>
             <h4>Asia Pacific College</h4>
             <p>Magallanes, Makati City</p>
           </div>
