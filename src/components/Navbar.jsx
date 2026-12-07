@@ -15,6 +15,7 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
     { name: 'About', id: 'about' },
     { name: 'Skills', id: 'skills' },
     { name: 'Projects', id: 'projects' },
+    { name: 'Gallery', id: 'gallery' },
     { name: 'Contact', id: 'contact' }
   ]
 
@@ -41,7 +42,8 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
         className="nav-logo"
         onClick={closeMenu}
       >
-        <span>MKI</span><span className="nav-logo-gold">A</span>
+        <span>MKI</span>
+        <span className="nav-logo-gold">A</span>
       </a>
 
       {/* NAVIGATION LINKS */}
@@ -63,7 +65,6 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
       {/* NAVIGATION ACTIONS */}
       <div className="nav-actions">
 
-        {/* DARK / LIGHT MODE */}
         <button
           className="theme-toggle"
           onClick={toggleTheme}
@@ -76,7 +77,6 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
           {darkMode ? <FiSun /> : <FiMoon />}
         </button>
 
-        {/* REPLAY INTRO / EXIT */}
         <button
           className="exit-toggle"
           onClick={handleReplayIntro}
@@ -87,7 +87,6 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
           <FiLogOut />
         </button>
 
-        {/* MOBILE MENU */}
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}

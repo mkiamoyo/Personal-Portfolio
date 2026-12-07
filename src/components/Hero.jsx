@@ -3,10 +3,10 @@ function Hero() {
     <section className="hero" id="home">
       <div className="hero-content">
         <p className="hero-eyebrow">
-          ✦ ASIA PACIFIC COLLEGE · MAKATI CITY
+          ASIA PACIFIC COLLEGE · MAKATI CITY
         </p>
 
-        <p className="hero-intro">Hello, I'm</p>
+        <p className="hero-intro">Hello, I am</p>
 
         <h1>
           Mari Krisha Iana
@@ -14,13 +14,11 @@ function Hero() {
         </h1>
 
         <h2>
-          IT Student <span>|</span> Creative Thinker
+          Aspiring IT Professional <span>|</span> Curious Learner
         </h2>
 
         <p className="hero-description">
-          Exploring the world of technology, one idea at a time.
-          Creating, learning, and turning imagination into something
-          meaningful.
+          Learning, creating, and exploring new possibilities through technology.
         </p>
 
         <div className="hero-buttons">
