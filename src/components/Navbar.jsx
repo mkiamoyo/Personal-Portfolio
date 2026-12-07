@@ -41,7 +41,7 @@ function Navbar({ darkMode, setDarkMode, onReplayIntro }) {
         className="nav-logo"
         onClick={closeMenu}
       >
-        MKI<span>.</span>
+        <span>MKI</span><span className="nav-logo-gold">A</span>
       </a>
 
       {/* NAVIGATION LINKS */}

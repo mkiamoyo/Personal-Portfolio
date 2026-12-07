@@ -168,32 +168,55 @@ section {
 /* ========================================
    5. NAVBAR
 ======================================== */
-
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   padding: 24px 8%;
+
   background: rgba(5, 11, 24, 0.88);
+
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+
   border-bottom: 1px solid var(--border-color);
 }
 
+/* NAVBAR LOGO */
+
 .nav-logo {
+  display: inline-flex;
+  align-items: center;
+
   color: white;
   text-decoration: none;
+
   font-size: 28px;
   font-weight: 700;
   font-family: 'Playfair Display', serif;
+
+  transition: opacity 0.3s ease;
 }
 
 .nav-logo span {
-  color: var(--apc-gold);
+  color: white;
 }
+
+.nav-logo .nav-logo-gold {
+  color: var(--apc-gold);
+  text-shadow: 0 0 20px rgba(245, 184, 46, 0.25);
+}
+
+.nav-logo:hover {
+  opacity: 0.85;
+}
+
+/* NAVIGATION LINKS */
 
 .nav-links {
   display: flex;
@@ -211,6 +234,8 @@ section {
   color: var(--apc-gold);
 }
 
+/* MOBILE MENU */
+
 .menu-toggle {
   display: none;
   color: white;
@@ -219,6 +244,7 @@ section {
   font-size: 25px;
   cursor: pointer;
 }
+
 
 /* ========================================
    6. HERO SECTION
@@ -1603,7 +1629,6 @@ a:focus-visible {
     font-size: 16px;
   }
 }
-
 
 /* ========================================
    22. ACCESSIBILITY — REDUCED MOTION
