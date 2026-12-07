@@ -1141,16 +1141,18 @@ section {
 
 
 /* ========================================
-   ADDITIONAL POLISH — RESPONSIVE & ANIMATION
+   16. ADDITIONAL POLISH — RESPONSIVE & ANIMATION
 ======================================== */
 
-/* Smooth page transitions */
+/* SMOOTH PAGE TRANSITIONS */
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
-/* Better card interactions */
+/* BETTER CARD INTERACTIONS */
+
 .skill-card,
 .project-card,
 .about-intro,
@@ -1163,7 +1165,8 @@ html {
     box-shadow 0.35s ease;
 }
 
-/* Improved button interactions */
+/* IMPROVED BUTTON INTERACTIONS */
+
 .btn-primary,
 .btn-outline,
 .intro-enter {
@@ -1176,23 +1179,32 @@ a:focus-visible {
   outline-offset: 5px;
 }
 
-/* Intro screen viewport adjustment */
+/* INTRO SCREEN VIEWPORT */
+
 .intro-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
   min-height: 100svh;
   padding:
     max(25px, env(safe-area-inset-top))
     20px
     max(65px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-/* Keep intro content centered */
 .intro-content {
+  width: 90%;
+  max-width: 750px;
   margin: auto;
 }
 
-/* Better mobile hero */
+/* BETTER MOBILE HERO */
+
 @media (max-width: 600px) {
   .hero {
+    min-height: 85vh;
     min-height: 85svh;
     padding-top: 70px;
     padding-bottom: 90px;
@@ -1225,7 +1237,8 @@ a:focus-visible {
   }
 }
 
-/* Small mobile screens */
+/* SMALL MOBILE SCREENS */
+
 @media (max-width: 380px) {
   .intro-eyebrow {
     letter-spacing: 2px;
@@ -1244,24 +1257,18 @@ a:focus-visible {
   .hero h1 {
     font-size: 2.5rem;
   }
-}
 
-/* Reduced motion accessibility */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+  .intro-footer {
+    font-size: 7px;
   }
 }
 
 
 /* ========================================
-   CINEMATIC INTRO ANIMATIONS
+   17. CINEMATIC INTRO ANIMATIONS
 ======================================== */
+
+/* LOGO REVEAL */
 
 .intro-logo {
   opacity: 0;
@@ -1269,7 +1276,7 @@ a:focus-visible {
   filter: blur(15px);
   transition:
     opacity 1.2s ease,
-    transform 1.5s cubic-bezier(.16,1,.3,1),
+    transform 1.5s cubic-bezier(.16, 1, .3, 1),
     filter 1.2s ease;
 }
 
@@ -1279,11 +1286,57 @@ a:focus-visible {
   filter: blur(0);
 }
 
+/* GOLD DIVIDER REVEAL */
+
+.intro-line {
+  width: 120px;
+  height: 1px;
+  background: var(--apc-gold);
+  margin: 32px auto;
+  box-shadow: 0 0 15px rgba(245, 184, 46, 0.65);
+  position: relative;
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: introLineReveal 1s ease forwards;
+  animation-delay: 1.2s;
+}
+
+.intro-line::before,
+.intro-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--apc-gold);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.intro-line::before {
+  left: 0;
+}
+
+.intro-line::after {
+  right: 0;
+}
+
+@keyframes introLineReveal {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* NAME REVEAL */
+
 .intro-title-reveal {
   opacity: 0;
   transform: translateY(35px);
   filter: blur(8px);
-  transition: 1s ease;
+  transition:
+    opacity 1s ease,
+    transform 1s ease,
+    filter 1s ease;
 }
 
 .intro-title-reveal.title-visible {
@@ -1292,16 +1345,27 @@ a:focus-visible {
   filter: blur(0);
 }
 
+/* DESCRIPTION REVEAL */
+
 .intro-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-top: 20px;
+  letter-spacing: 2px;
   opacity: 0;
   transform: translateY(15px);
-  transition: 1s ease;
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
 }
 
 .intro-description.description-visible {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* LOADING ANIMATION */
 
 .intro-loading {
   width: 180px;
@@ -1320,7 +1384,7 @@ a:focus-visible {
 .intro-loading-track {
   height: 2px;
   flex: 1;
-  background: rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, 0.15);
   overflow: hidden;
 }
 
@@ -1335,13 +1399,18 @@ a:focus-visible {
   color: var(--apc-gold);
   font-size: 10px;
   min-width: 30px;
+  font-variant-numeric: tabular-nums;
 }
+
+/* ENTER BUTTON REVEAL */
 
 .intro-actions {
   opacity: 0;
   transform: translateY(20px);
   pointer-events: none;
-  transition: 0.8s ease;
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
 }
 
 .intro-actions.actions-visible {
@@ -1354,21 +1423,104 @@ a:focus-visible {
   opacity: 0.5;
   cursor: wait;
   transform: none;
+  box-shadow: none;
 }
+
+/* CINEMATIC EXIT */
 
 .intro-exit .intro-content {
   transform: scale(1.08);
   filter: blur(8px);
   opacity: 0;
-  transition: 1s ease;
+  transition:
+    transform 1s ease,
+    filter 1s ease,
+    opacity 1s ease;
 }
 
+.intro-exit .intro-footer {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+
+/* ========================================
+   18. MOBILE INTRO OPTIMIZATION
+======================================== */
+
 @media (max-width: 480px) {
+  .intro-content {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .intro-logo {
+    font-size: clamp(55px, 16vw, 70px);
+    letter-spacing: -3px;
+  }
+
+  .intro-line {
+    width: 100px;
+    margin: 27px auto;
+  }
+
+  .intro-description {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
   .intro-loading {
     width: 150px;
   }
 
+  .intro-enter {
+    width: 100%;
+    max-width: 260px;
+    padding: 14px 18px;
+    justify-content: center;
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .intro-footer {
+    left: 6%;
+    right: 6%;
+    bottom: 20px;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .intro-aurora {
+    width: 100vw;
+    filter: blur(80px);
+  }
+}
+
+
+/* ========================================
+   19. ACCESSIBILITY — REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .intro-logo {
-    font-size: 65px;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .intro-line {
+    transform: scaleX(1);
+    animation: none;
   }
 }

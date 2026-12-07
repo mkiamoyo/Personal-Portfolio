@@ -42,12 +42,12 @@ function Intro({ onEnter }) {
   return (
     <div className={`intro-screen ${exiting ? 'intro-exit' : ''}`}>
 
-      {/* Cinematic background */}
+      {/* Cinematic Background */}
       <div className="intro-stars" />
       <div className="intro-aurora intro-aurora-one" />
       <div className="intro-aurora intro-aurora-two" />
 
-      {/* Particles */}
+      {/* Floating Particles */}
       <div className="intro-particles">
         {Array.from({ length: 25 }).map((_, index) => (
           <span
@@ -61,22 +61,23 @@ function Intro({ onEnter }) {
         ))}
       </div>
 
-      {/* Cinematic content */}
+      {/* Main Content */}
       <div className={`intro-content ${phase >= 1 ? 'revealed' : ''}`}>
 
         <p className="intro-eyebrow">
-          A PERSONAL UNIVERSE
+          A PERSONAL PORTFOLIO
         </p>
 
         {/* Animated Logo */}
         <div className={`intro-logo ${phase >= 1 ? 'logo-revealed' : ''}`}>
           <span>MKI</span>
-          <span className="intro-logo-gold">IA</span>
+          <span className="intro-logo-gold">A</span>
         </div>
 
+        {/* Gold Divider */}
         <div className="intro-line" />
 
-        {/* Title Reveal */}
+        {/* Name Reveal */}
         <div className={`intro-title-reveal ${phase >= 2 ? 'title-visible' : ''}`}>
           <h1>
             Mari Krisha Iana
@@ -85,13 +86,12 @@ function Intro({ onEnter }) {
           </h1>
         </div>
 
+        {/* Short Description */}
         <p className={`intro-description ${phase >= 2 ? 'description-visible' : ''}`}>
-          A little universe of creativity,
-          <br />
-          curiosity, and code.
+          Creativity. Passion. Purpose.
         </p>
 
-        {/* Loading */}
+        {/* Loading Animation */}
         <div className={`intro-loading ${phase >= 2 ? 'loading-visible' : ''}`}>
           <div className="intro-loading-track">
             <div
@@ -102,23 +102,15 @@ function Intro({ onEnter }) {
           <span>{progress}%</span>
         </div>
 
-        {/* Enter */}
+        {/* Enter Button */}
         <div className={`intro-actions ${phase >= 3 && progress >= 100 ? 'actions-visible' : ''}`}>
           <button
             className="intro-enter"
             onClick={handleEnter}
             disabled={exiting || progress < 100}
           >
-            <span>ENTER MY WORLD</span>
+            <span>EXPLORE MY PORTFOLIO</span>
             <span className="intro-arrow">↗</span>
-          </button>
-
-          <button
-            className="intro-skip"
-            onClick={handleEnter}
-            disabled={exiting}
-          >
-            SKIP INTRO
           </button>
         </div>
 
