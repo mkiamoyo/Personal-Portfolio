@@ -581,50 +581,78 @@ body,
     linear-gradient(180deg, #02050F, #060D22 50%, #03040E);
 }
 
-/* Aurora curtains: vertical glowing ribbons that sway across the top */
-[data-theme="dark"] .portfolio.dark-mode::before {
+/* Aurora curtains: two glowing ribbon layers that sway out of phase.
+   Soft edges come from the gradients themselves (no blur filter), and only
+   transform + opacity animate, so the GPU handles it smoothly. */
+[data-theme="dark"] .portfolio.dark-mode::before,
+[data-theme="dark"] .portfolio.dark-mode::after {
   content: '';
   position: absolute;
   top: 0;
   left: -8%;
   width: 116%;
-  height: 900px;
+  height: 700px;
   z-index: -1;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 90%);
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+[data-theme="dark"] .portfolio.dark-mode::before {
   background:
     repeating-linear-gradient(
       90deg,
       transparent 0px,
-      rgba(72, 214, 176, 0.55) 45px,
-      rgba(79, 163, 255, 0.35) 85px,
-      transparent 140px,
-      transparent 190px
-    ),
+      rgba(72, 214, 176, 0.45) 55px,
+      rgba(79, 163, 255, 0.30) 100px,
+      transparent 160px,
+      transparent 210px
+    );
+  opacity: 0.45;
+  animation: nightCurtain 15s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] .portfolio.dark-mode::after {
+  background:
     repeating-linear-gradient(
       90deg,
       transparent 0px,
-      rgba(139, 120, 232, 0.45) 70px,
-      rgba(214, 80, 160, 0.25) 120px,
-      transparent 190px,
-      transparent 260px
+      rgba(139, 120, 232, 0.42) 70px,
+      rgba(214, 80, 160, 0.26) 125px,
+      transparent 200px,
+      transparent 270px
     );
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 90%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 90%);
-  filter: blur(16px);
-  opacity: 0.42;
-  mix-blend-mode: screen;
-  transform-origin: top center;
-  animation: nightCurtain 14s ease-in-out infinite alternate;
+  opacity: 0.3;
+  animation: nightCurtainB 19s ease-in-out infinite alternate;
 }
 
-/* Brighter, blended aurora blobs */
+/* Aurora blobs: same soft glow, but drawn with radial gradients instead of
+   blur(110px), which was the most expensive thing on the page */
 [data-theme="dark"] .portfolio .aurora {
-  opacity: 0.38;
-  mix-blend-mode: screen;
+  filter: none;
+  border-radius: 50%;
+  opacity: 0.4;
+  will-change: transform;
+}
+
+[data-theme="dark"] .portfolio .aurora-one {
+  background: radial-gradient(closest-side, rgba(72, 214, 176, 0.9), rgba(72, 214, 176, 0.25) 55%, transparent 100%);
+}
+
+[data-theme="dark"] .portfolio .aurora-two {
+  background: radial-gradient(closest-side, rgba(139, 120, 232, 0.9), rgba(139, 120, 232, 0.25) 55%, transparent 100%);
+}
+
+[data-theme="dark"] .portfolio .aurora-three {
+  background: radial-gradient(closest-side, rgba(79, 163, 255, 0.85), rgba(242, 169, 0, 0.18) 55%, transparent 100%);
 }
 
 /* Starfield: colored stars in two tiles + a twinkling layer + a shooting star */
 [data-theme="dark"] .portfolio .stars {
+  position: fixed;
+  inset: 0;
   opacity: 0.9;
   background-image:
     radial-gradient(1px 1px at 12% 18%, #ffffff 99%, transparent),
@@ -654,7 +682,8 @@ body,
     radial-gradient(1px 1px at 58% 38%, #ffffff 99%, transparent),
     radial-gradient(2px 2px at 90% 92%, #e0c8ff 99%, transparent);
   background-size: 470px 470px;
-  animation: nightTwinkle 4.5s ease-in-out infinite alternate;
+  will-change: opacity;
+  animation: nightTwinkle 5s ease-in-out infinite alternate;
 }
 
 /* Shooting star */
@@ -666,16 +695,15 @@ body,
   opacity: 0;
   border-radius: 2px;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95));
-  filter: drop-shadow(0 0 6px rgba(159, 245, 220, 0.9));
+  box-shadow: 0 0 8px rgba(159, 245, 220, 0.8);
+  will-change: transform, opacity;
   transform: rotate(32deg);
   animation: nightShoot 11s ease-in infinite;
 }
 
 /* Glass navbar with a glowing logo */
 [data-theme="dark"] .portfolio .navbar {
-  background: rgba(4, 9, 22, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(4, 9, 22, 0.92);
 }
 
 [data-theme="dark"] .portfolio .nav-logo-gold {
@@ -686,13 +714,16 @@ body,
 [data-theme="dark"] .portfolio .hero-name,
 [data-theme="dark"] .portfolio .gold-text {
   background: linear-gradient(90deg, #F2A900, #48D6B0, #8B78E8, #F2A900);
-  background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
   text-shadow: none;
-  filter: drop-shadow(0 0 14px rgba(72, 214, 176, 0.35));
+}
+
+/* Animated shimmer only on the hero name (one small element = cheap) */
+[data-theme="dark"] .portfolio .hero-name {
+  background-size: 300% 100%;
   animation: nightShimmer 9s linear infinite;
 }
 
@@ -709,9 +740,7 @@ body,
 [data-theme="dark"] .portfolio .about-journey,
 [data-theme="dark"] .portfolio .stat,
 [data-theme="dark"] .portfolio .guest-entries li {
-  background: linear-gradient(160deg, rgba(20, 34, 72, 0.55), rgba(8, 16, 38, 0.55));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(160deg, rgba(20, 34, 72, 0.82), rgba(8, 16, 38, 0.82));
   border-color: rgba(139, 120, 232, 0.28);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -799,12 +828,28 @@ html[data-theme="dark"]::-webkit-scrollbar-thumb {
 @keyframes nightCurtain {
   from {
     transform: translateX(-3%) skewX(-4deg) scaleY(0.95);
-    filter: blur(16px) hue-rotate(0deg);
+    opacity: 0.32;
   }
   to {
-    transform: translateX(3%) skewX(4deg) scaleY(1.12);
-    filter: blur(20px) hue-rotate(35deg);
+    transform: translateX(3%) skewX(4deg) scaleY(1.1);
+    opacity: 0.55;
   }
+}
+
+@keyframes nightCurtainB {
+  from {
+    transform: translateX(4%) skewX(5deg) scaleY(1.1);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(-4%) skewX(-3deg) scaleY(0.92);
+    opacity: 0.18;
+  }
+}
+
+@keyframes nightShimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
 }
 
 @keyframes nightTwinkle {
@@ -819,20 +864,16 @@ html[data-theme="dark"]::-webkit-scrollbar-thumb {
   100% { opacity: 0; transform: translate(520px, 330px) rotate(32deg); }
 }
 
-@keyframes nightShimmer {
-  from { background-position: 0% 50%; }
-  to { background-position: 300% 50%; }
-}
-
 @media (max-width: 768px) {
-  [data-theme="dark"] .portfolio.dark-mode::before {
-    height: 600px;
-    filter: blur(12px);
+  [data-theme="dark"] .portfolio.dark-mode::before,
+  [data-theme="dark"] .portfolio.dark-mode::after {
+    height: 520px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-theme="dark"] .portfolio.dark-mode::before,
+  [data-theme="dark"] .portfolio.dark-mode::after,
   [data-theme="dark"] .portfolio .stars::before,
   [data-theme="dark"] .portfolio .stars::after,
   [data-theme="dark"] .portfolio .hero-name,
