@@ -310,6 +310,538 @@ body,
 }
 
 /* ========================================
+   LIGHT MODE FIXES
+   Text that was invisible / too faint on the light background
+======================================== */
+
+/* Navbar logo (the spans had a hard-coded white color) */
+[data-theme="light"] .nav-logo span {
+  color: var(--apc-blue);
+}
+
+[data-theme="light"] .nav-logo .nav-logo-gold {
+  color: #946600;
+}
+
+/* Gold text -> darker gold for readable contrast */
+[data-theme="light"] .section-label,
+[data-theme="light"] .gold-text,
+[data-theme="light"] .hero-eyebrow,
+[data-theme="light"] .hero-name,
+[data-theme="light"] .hero h2 span,
+[data-theme="light"] .scroll-indicator span,
+[data-theme="light"] .project-icon,
+[data-theme="light"] .project-badge-featured,
+[data-theme="light"] .guest-entries li span,
+[data-theme="light"] .stat strong,
+[data-theme="light"] .badge-icon,
+[data-theme="light"] .badge-divider {
+  color: #946600;
+}
+
+/* Aurora-green text -> darker teal for readable contrast */
+[data-theme="light"] .about-greeting,
+[data-theme="light"] .about-card-label,
+[data-theme="light"] .info-item span,
+[data-theme="light"] .journey-item span,
+[data-theme="light"] .form-field > label,
+[data-theme="light"] fieldset.form-field legend,
+[data-theme="light"] .role-list li span,
+[data-theme="light"] .project-card:hover .project-icon,
+[data-theme="light"] .exit-toggle:hover,
+[data-theme="light"] .theme-toggle:hover {
+  color: #07866C;
+}
+
+/* Headings / body text that rely on --white (now dark in light mode) */
+[data-theme="light"] .section-title,
+[data-theme="light"] .role-list li strong {
+  color: var(--white);
+}
+
+/* Tag hover: keep text dark on the bright hover background */
+[data-theme="light"] .skill-tags span:hover,
+[data-theme="light"] .project-tech span:hover {
+  color: #07111e;
+}
+
+/* Stats, filters, guestbook, lightbox */
+[data-theme="light"] .stat,
+[data-theme="light"] .filter-bar button,
+[data-theme="light"] .guest-entries li,
+[data-theme="light"] .credits-wrap {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+[data-theme="light"] .filter-bar button {
+  color: var(--white);
+}
+
+[data-theme="light"] .filter-bar button.active {
+  color: #07111e;
+}
+
+[data-theme="light"] .lightbox-controls,
+[data-theme="light"] .guest-note,
+[data-theme="light"] .guest-entries li p,
+[data-theme="light"] .project-meta,
+[data-theme="light"] .project-badge,
+[data-theme="light"] .credits-table caption,
+[data-theme="light"] .stat span {
+  color: var(--muted);
+}
+
+[data-theme="light"] .lightbox-controls button {
+  color: var(--white);
+}
+
+/* Select dropdown: dark background was clashing with the dark text */
+[data-theme="light"] .contact-form select,
+[data-theme="light"] .contact-form select option {
+  background-color: var(--theme-modal);
+  color: var(--white);
+}
+
+/* Checkbox / radio labels */
+[data-theme="light"] .form-options label,
+[data-theme="light"] .checkbox-field label {
+  color: #475569;
+}
+
+/* Gallery card labels sit on a dark gradient, so they stay light */
+[data-theme="light"] .gallery-card,
+[data-theme="light"] .gallery-overlay {
+  color: #ffffff;
+}
+
+[data-theme="light"] .gallery-overlay span:first-child {
+  color: var(--apc-gold);
+}
+
+/* ========================================
+   LIGHT MODE — MAKE IT COLORFUL
+   Pastel aurora sky, glass cards, gradient accents.
+   (Prefixed with .portfolio so these win over aurora.scss / global.css)
+======================================== */
+
+/* Pastel aurora sky: sky blue, mint, lavender and a touch of gold */
+[data-theme="light"] .portfolio.light-mode {
+  background:
+    radial-gradient(ellipse at 50% -5%, #BFDDFB 0%, transparent 55%),
+    radial-gradient(ellipse at 5% 40%, rgba(72, 214, 176, 0.28) 0%, transparent 45%),
+    radial-gradient(ellipse at 95% 65%, rgba(139, 120, 232, 0.24) 0%, transparent 45%),
+    radial-gradient(ellipse at 30% 100%, rgba(242, 169, 0, 0.18) 0%, transparent 50%),
+    linear-gradient(180deg, #F4F8FF, #EAF2FC 55%, #F6F4FF);
+}
+
+/* Let the aurora ribbons actually show in light mode */
+[data-theme="light"] .portfolio .aurora {
+  opacity: 0.4;
+}
+
+[data-theme="light"] .portfolio .stars {
+  opacity: 0;
+}
+
+/* Glassy navbar */
+[data-theme="light"] .portfolio .navbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 4px 24px rgba(0, 51, 102, 0.08);
+}
+
+/* Gradient text for the name and highlighted words */
+[data-theme="light"] .portfolio .hero-name,
+[data-theme="light"] .portfolio .gold-text {
+  background: linear-gradient(90deg, #C98A00, #E0702B 45%, #07866C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Orbits + star symbol: more visible on a light background */
+[data-theme="light"] .portfolio .orbit {
+  border-color: rgba(7, 134, 108, 0.35);
+}
+
+[data-theme="light"] .portfolio .orbit-two {
+  border-color: rgba(107, 79, 209, 0.35);
+}
+
+[data-theme="light"] .portfolio .hero-symbol {
+  text-shadow: 0 0 50px rgba(242, 169, 0, 0.55);
+}
+
+/* Buttons */
+[data-theme="light"] .portfolio .btn-primary {
+  background: linear-gradient(135deg, #F2A900, #FFC94D);
+  box-shadow: 0 8px 22px rgba(242, 169, 0, 0.4);
+}
+
+[data-theme="light"] .portfolio .btn-primary:hover {
+  box-shadow: 0 12px 30px rgba(242, 169, 0, 0.55);
+}
+
+[data-theme="light"] .portfolio .btn-outline {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: var(--apc-blue);
+}
+
+[data-theme="light"] .portfolio .btn-outline:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #003366, #07866C);
+  border-color: transparent;
+}
+
+/* Cards: white glass with a colorful top edge and a glow on hover */
+[data-theme="light"] .portfolio .skill-card,
+[data-theme="light"] .portfolio .project-card,
+[data-theme="light"] .portfolio .about-intro,
+[data-theme="light"] .portfolio .about-info-card,
+[data-theme="light"] .portfolio .about-journey,
+[data-theme="light"] .portfolio .stat,
+[data-theme="light"] .portfolio .guest-entries li {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 3px solid #48D6B0;
+  box-shadow: 0 10px 30px rgba(0, 51, 102, 0.09);
+}
+
+[data-theme="light"] .portfolio .project-card,
+[data-theme="light"] .portfolio .stat:nth-child(even) {
+  border-top-color: #F2A900;
+}
+
+[data-theme="light"] .portfolio .skill-card:nth-child(even),
+[data-theme="light"] .portfolio .about-journey {
+  border-top-color: #8B78E8;
+}
+
+[data-theme="light"] .portfolio .skill-card:hover,
+[data-theme="light"] .portfolio .project-card:hover {
+  box-shadow: 0 16px 40px rgba(7, 134, 108, 0.22);
+}
+
+/* Stats numbers */
+[data-theme="light"] .portfolio .stat strong {
+  background: linear-gradient(135deg, #C98A00, #07866C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Tags: little pastel pills */
+[data-theme="light"] .portfolio .skill-tags span,
+[data-theme="light"] .portfolio .project-tech span {
+  background: rgba(72, 214, 176, 0.18);
+  border: 1px solid rgba(7, 134, 108, 0.25);
+}
+
+/* Quote band becomes a bold navy-to-teal strip (nice contrast moment) */
+[data-theme="light"] .portfolio .quote-band {
+  background: linear-gradient(120deg, #003366 0%, #0B5A8F 55%, #07866C 100%);
+  border-color: transparent;
+}
+
+[data-theme="light"] .portfolio .quote-band p {
+  color: #F4F7FC;
+}
+
+/* Profile photo: colorful offset frame */
+[data-theme="light"] .portfolio .preview-photo {
+  border: 3px solid #ffffff;
+  box-shadow: 8px 8px 0 #F2A900, 0 14px 30px rgba(0, 51, 102, 0.2);
+}
+
+/* Footer */
+[data-theme="light"] .portfolio .footer {
+  background: rgba(255, 255, 255, 0.55);
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #48D6B0, #F2A900, #8B78E8) 1;
+}
+
+/* ========================================
+   DARK MODE — GALAXY x AURORA NIGHT
+   Nebula sky, twinkling stars, shooting star, aurora curtains,
+   neon-glass cards. (Light mode is untouched.)
+======================================== */
+
+/* Nebula sky: deep space with purple, teal, magenta and gold clouds */
+[data-theme="dark"] .portfolio.dark-mode {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(0, 51, 102, 0.95) 0%, transparent 55%),
+    radial-gradient(ellipse at 88% 18%, rgba(139, 120, 232, 0.30) 0%, transparent 45%),
+    radial-gradient(ellipse at 8% 42%, rgba(72, 214, 176, 0.18) 0%, transparent 45%),
+    radial-gradient(ellipse at 92% 72%, rgba(214, 80, 160, 0.16) 0%, transparent 45%),
+    radial-gradient(ellipse at 20% 100%, rgba(242, 169, 0, 0.09) 0%, transparent 50%),
+    linear-gradient(180deg, #02050F, #060D22 50%, #03040E);
+}
+
+/* Aurora curtains: vertical glowing ribbons that sway across the top */
+[data-theme="dark"] .portfolio.dark-mode::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -8%;
+  width: 116%;
+  height: 900px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(72, 214, 176, 0.55) 45px,
+      rgba(79, 163, 255, 0.35) 85px,
+      transparent 140px,
+      transparent 190px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(139, 120, 232, 0.45) 70px,
+      rgba(214, 80, 160, 0.25) 120px,
+      transparent 190px,
+      transparent 260px
+    );
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 90%);
+  filter: blur(16px);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  transform-origin: top center;
+  animation: nightCurtain 14s ease-in-out infinite alternate;
+}
+
+/* Brighter, blended aurora blobs */
+[data-theme="dark"] .portfolio .aurora {
+  opacity: 0.38;
+  mix-blend-mode: screen;
+}
+
+/* Starfield: colored stars in two tiles + a twinkling layer + a shooting star */
+[data-theme="dark"] .portfolio .stars {
+  opacity: 0.9;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #ffffff 99%, transparent),
+    radial-gradient(2px 2px at 68% 27%, #ffffff 99%, transparent),
+    radial-gradient(1px 1px at 38% 62%, #cfe3ff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 84% 74%, #ffffff 99%, transparent),
+    radial-gradient(1px 1px at 52% 90%, #ffe9a8 99%, transparent),
+    radial-gradient(1px 1px at 24% 44%, #ffffff 99%, transparent),
+    radial-gradient(2px 2px at 92% 8%, #bfaeff 99%, transparent),
+    radial-gradient(1px 1px at 5% 80%, #9ff5dc 99%, transparent);
+  background-size: 320px 320px;
+}
+
+[data-theme="dark"] .portfolio .stars::before,
+[data-theme="dark"] .portfolio .stars::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .portfolio .stars::before {
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 30% 12%, #ffffff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 75% 55%, #ffd98a 99%, transparent),
+    radial-gradient(2px 2px at 10% 70%, #bfe9ff 99%, transparent),
+    radial-gradient(1px 1px at 58% 38%, #ffffff 99%, transparent),
+    radial-gradient(2px 2px at 90% 92%, #e0c8ff 99%, transparent);
+  background-size: 470px 470px;
+  animation: nightTwinkle 4.5s ease-in-out infinite alternate;
+}
+
+/* Shooting star */
+[data-theme="dark"] .portfolio .stars::after {
+  top: 9%;
+  left: 12%;
+  width: 130px;
+  height: 2px;
+  opacity: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95));
+  filter: drop-shadow(0 0 6px rgba(159, 245, 220, 0.9));
+  transform: rotate(32deg);
+  animation: nightShoot 11s ease-in infinite;
+}
+
+/* Glass navbar with a glowing logo */
+[data-theme="dark"] .portfolio .navbar {
+  background: rgba(4, 9, 22, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+[data-theme="dark"] .portfolio .nav-logo-gold {
+  text-shadow: 0 0 14px rgba(242, 169, 0, 0.8);
+}
+
+/* Shimmering aurora gradient for the name + highlighted words */
+[data-theme="dark"] .portfolio .hero-name,
+[data-theme="dark"] .portfolio .gold-text {
+  background: linear-gradient(90deg, #F2A900, #48D6B0, #8B78E8, #F2A900);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(72, 214, 176, 0.35));
+  animation: nightShimmer 9s linear infinite;
+}
+
+[data-theme="dark"] .portfolio .section-label,
+[data-theme="dark"] .portfolio .hero-eyebrow {
+  text-shadow: 0 0 14px rgba(242, 169, 0, 0.55);
+}
+
+/* Neon glass cards */
+[data-theme="dark"] .portfolio .skill-card,
+[data-theme="dark"] .portfolio .project-card,
+[data-theme="dark"] .portfolio .about-intro,
+[data-theme="dark"] .portfolio .about-info-card,
+[data-theme="dark"] .portfolio .about-journey,
+[data-theme="dark"] .portfolio .stat,
+[data-theme="dark"] .portfolio .guest-entries li {
+  background: linear-gradient(160deg, rgba(20, 34, 72, 0.55), rgba(8, 16, 38, 0.55));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(139, 120, 232, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 34px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .portfolio .skill-card:hover,
+[data-theme="dark"] .portfolio .project-card:hover,
+[data-theme="dark"] .portfolio .gallery-card:hover {
+  border-color: rgba(72, 214, 176, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(72, 214, 176, 0.35),
+    0 16px 46px rgba(72, 214, 176, 0.25),
+    0 0 60px rgba(139, 120, 232, 0.2);
+}
+
+/* Glowing stat numbers */
+[data-theme="dark"] .portfolio .stat strong {
+  text-shadow: 0 0 18px rgba(242, 169, 0, 0.55);
+}
+
+/* Buttons */
+[data-theme="dark"] .portfolio .btn-primary {
+  background: linear-gradient(135deg, #F2A900, #FFC94D);
+  box-shadow: 0 0 26px rgba(242, 169, 0, 0.45);
+}
+
+[data-theme="dark"] .portfolio .btn-primary:hover {
+  box-shadow: 0 0 38px rgba(242, 169, 0, 0.7);
+}
+
+[data-theme="dark"] .portfolio .btn-outline {
+  border-color: rgba(72, 214, 176, 0.6);
+  box-shadow: 0 0 18px rgba(72, 214, 176, 0.15), inset 0 0 14px rgba(72, 214, 176, 0.06);
+}
+
+[data-theme="dark"] .portfolio .btn-outline:hover {
+  border-color: #48D6B0;
+  box-shadow: 0 0 30px rgba(72, 214, 176, 0.45), inset 0 0 18px rgba(72, 214, 176, 0.12);
+}
+
+/* Skill / project tags */
+[data-theme="dark"] .portfolio .skill-tags span,
+[data-theme="dark"] .portfolio .project-tech span {
+  border: 1px solid rgba(72, 214, 176, 0.25);
+}
+
+/* Quote band: shimmering aurora strip */
+[data-theme="dark"] .portfolio .quote-band {
+  background:
+    linear-gradient(90deg, transparent, rgba(72, 214, 176, 0.16), rgba(139, 120, 232, 0.18), rgba(242, 169, 0, 0.14), transparent);
+  text-shadow: 0 0 24px rgba(139, 120, 232, 0.55);
+}
+
+/* Profile photo: neon glow frame */
+[data-theme="dark"] .portfolio .preview-photo {
+  border-color: #48D6B0;
+  box-shadow: 0 0 0 4px rgba(139, 120, 232, 0.3), 0 0 40px rgba(72, 214, 176, 0.35);
+}
+
+/* Footer: aurora top line */
+[data-theme="dark"] .portfolio .footer {
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, transparent, #48D6B0, #F2A900, #8B78E8, transparent) 1;
+}
+
+/* Themed scrollbar */
+html[data-theme="dark"] {
+  scrollbar-color: #8B78E8 #050B18;
+}
+
+html[data-theme="dark"]::-webkit-scrollbar {
+  width: 10px;
+}
+
+html[data-theme="dark"]::-webkit-scrollbar-track {
+  background: #050B18;
+}
+
+html[data-theme="dark"]::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #48D6B0, #8B78E8);
+  border-radius: 10px;
+}
+
+@keyframes nightCurtain {
+  from {
+    transform: translateX(-3%) skewX(-4deg) scaleY(0.95);
+    filter: blur(16px) hue-rotate(0deg);
+  }
+  to {
+    transform: translateX(3%) skewX(4deg) scaleY(1.12);
+    filter: blur(20px) hue-rotate(35deg);
+  }
+}
+
+@keyframes nightTwinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+@keyframes nightShoot {
+  0% { opacity: 0; transform: translate(0, 0) rotate(32deg); }
+  3% { opacity: 1; }
+  9% { opacity: 0; transform: translate(520px, 330px) rotate(32deg); }
+  100% { opacity: 0; transform: translate(520px, 330px) rotate(32deg); }
+}
+
+@keyframes nightShimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+@media (max-width: 768px) {
+  [data-theme="dark"] .portfolio.dark-mode::before {
+    height: 600px;
+    filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="dark"] .portfolio.dark-mode::before,
+  [data-theme="dark"] .portfolio .stars::before,
+  [data-theme="dark"] .portfolio .stars::after,
+  [data-theme="dark"] .portfolio .hero-name,
+  [data-theme="dark"] .portfolio .gold-text {
+    animation: none;
+  }
+}
+
+/* ========================================
    CINEMATIC INTRO
    ALWAYS DARK
 ======================================== */
