@@ -1,106 +1,116 @@
+/* eslint-disable react-refresh/only-export-components */
+import { useState, useMemo, useCallback, useEffect, useTransition } from 'react'
+
+import PageHeader from './PageHeader'
+import GalleryCard from './GalleryCard'
+import Modal from './Modal'
+import withLogger from '../hoc/withLogger'
+import galleryImages, { galleryCategories } from '../data/galleryData'
+
 import './Gallery.css'
 
-function Gallery() {
-  const images = [
-    {
-      id: 1,
-      title: 'Moments',
-      image: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800'
+const Gallery = () => {
+  const [activeCategory, setActiveCategory] = useState('All')
+  const [visibleCategory, setVisibleCategory] = useState('All')
+  const [selectedId, setSelectedId] = useState(null)
+  const [isPending, startTransition] = useTransition()
+
+  const filtered = useMemo(
+    () =>
+      visibleCategory === 'All'
+        ? galleryImages
+        : galleryImages.filter((item) => item.category === visibleCategory),
+    [visibleCategory]
+  )
+
+  const selectedIndex = filtered.findIndex((item) => item.id === selectedId)
+  const selected = selectedIndex >= 0 ? filtered[selectedIndex] : null
+
+  const handleFilter = useCallback((category) => {
+    setActiveCategory(category)
+    startTransition(() => setVisibleCategory(category))
+  }, [])
+
+  const handleClose = useCallback(() => setSelectedId(null), [])
+
+  const step = useCallback(
+    (direction) => {
+      if (selectedIndex < 0) return
+      const next = (selectedIndex + direction + filtered.length) % filtered.length
+      setSelectedId(filtered[next].id)
     },
-    {
-      id: 2,
-      title: 'Nature',
-      image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800'
-    },
-    {
-      id: 3,
-      title: 'Architecture',
-      image: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=800'
-    },
-    {
-      id: 4,
-      title: 'City Lights',
-      image: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800'
-    },
-    {
-      id: 5,
-      title: 'Creativity',
-      image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800'
-    },
-    {
-      id: 6,
-      title: 'Travel',
-      image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800'
-    },
-    {
-      id: 7,
-      title: 'Golden Hour',
-      image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=800'
-    },
-    {
-      id: 8,
-      title: 'Workspace',
-      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800'
-    },
-    {
-      id: 9,
-      title: 'Adventure',
-      image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800'
-    },
-    {
-      id: 10,
-      title: 'Inspiration',
-      image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800'
-    },
-    {
-      id: 11,
-      title: 'Serenity',
-      image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800'
-    },
-    {
-      id: 12,
-      title: 'New Beginnings',
-      image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800'
+    [filtered, selectedIndex]
+  )
+
+  // Personal research: keyboard navigation inside the lightbox
+  useEffect(() => {
+    if (selectedId === null) return undefined
+    const handleKey = (event) => {
+      if (event.key === 'ArrowLeft') step(-1)
+      if (event.key === 'ArrowRight') step(1)
     }
-  ]
+    document.addEventListener('keydown', handleKey)
+    return () => document.removeEventListener('keydown', handleKey)
+  }, [selectedId, step])
 
   return (
     <section id="gallery" className="gallery-section">
+      <PageHeader
+        eyebrow="MY COLLECTION"
+        title="Moments &"
+        highlight="Memories."
+        current="Gallery"
+        description="A collection of moments, places, and inspirations captured along the way."
+      />
 
-      <div className="gallery-header">
-        <p className="section-label">MY COLLECTION</p>
-
-        <h2 className="section-title">
-          Moments & <span className="gold-text">Memories</span>
-        </h2>
-
-        <p className="gallery-description">
-          A collection of moments, places, and inspirations
-          captured along the way.
-        </p>
-      </div>
-
-      <div className="gallery-grid">
-        {images.map((item) => (
-          <div className="gallery-card" key={item.id}>
-            <img
-              src={item.image}
-              alt={item.title}
-              loading="lazy"
-            />
-
-            <div className="gallery-overlay">
-              <span>{item.title}</span>
-              <span className="gallery-number">
-                {String(item.id).padStart(2, '0')}
-              </span>
-            </div>
-          </div>
+      <div className="filter-bar" role="group" aria-label="Filter photos by category">
+        {galleryCategories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            className={activeCategory === category ? 'active' : ''}
+            onClick={() => handleFilter(category)}
+            aria-pressed={activeCategory === category}
+          >
+            {category}
+          </button>
         ))}
       </div>
 
+      <div className={`gallery-grid ${isPending ? 'is-pending' : ''}`}>
+        {filtered.map((item) => (
+          <GalleryCard key={item.id} {...item} onOpen={setSelectedId} />
+        ))}
+      </div>
+
+      <Modal isOpen={selected !== null} onClose={handleClose} title={selected?.title} wide>
+        {selected && (
+          <>
+            <img
+              className="lightbox-image"
+              src={selected.src}
+              alt={selected.alt}
+              width="800"
+              height="600"
+            />
+            <p>{selected.caption}</p>
+
+            <div className="lightbox-controls">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous photo">
+                ← Prev
+              </button>
+              <span>
+                {selectedIndex + 1} / {filtered.length}
+              </span>
+              <button type="button" onClick={() => step(1)} aria-label="Next photo">
+                Next →
+              </button>
+            </div>
+          </>
+        )}
+      </Modal>
     </section>
   )
 }
 
-export default Gallery
+export default withLogger(Gallery, 'Gallery')

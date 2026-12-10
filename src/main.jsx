@@ -5,6 +5,7 @@ import App from './App'
 import { ThemeProvider } from './context/ThemeContext'
 
 import './styles/global.css'
+import './styles/aurora.scss'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

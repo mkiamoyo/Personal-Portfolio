@@ -1,19 +1,17 @@
+import PageHeader from './PageHeader'
 import ContactForm from './ContactForm'
 
-function Contact() {
-  return (
-    <section id="contact">
-      <p className="section-label">GET IN TOUCH</p>
-      <h2 className="section-title">
-        Let's <span className="gold-text">Connect.</span>
-      </h2>
-      <p className="hero-description">
-        Have a project idea or just want to say hello?
-        I'd love to hear from you.
-      </p>
-      <ContactForm />
-    </section>
-  )
-}
+const Contact = () => (
+  <section id="contact">
+    <PageHeader
+      eyebrow="GET IN TOUCH"
+      title="Contact &"
+      highlight="Guestbook."
+      current="Contact"
+      description="Leave a comment, answer the quick survey, or say hello. I'd love to hear from you."
+    />
+    <ContactForm />
+  </section>
+)
 
 export default Contact

@@ -1,196 +1,134 @@
-function About() {
-  const facts = [
-    { label: 'NICKNAME', value: 'Krisha / Krish' },
-    { label: 'BIRTHDAY', value: 'June 01, 2006' },
-    { label: 'AGE', value: '20 years old' },
-    { label: 'COLLEGE', value: 'Asia Pacific College' }
-  ]
+import factsData from '../data/factsData'
+import educationData from '../data/educationData'
+import leadershipData from '../data/leadershipData'
 
-  const education = [
-    {
-      period: '2025 – PRESENT',
-      level: 'COLLEGE',
-      school: 'Asia Pacific College',
-      location: 'Magallanes, Makati City',
-      details: [
-        'Bachelor of Science in Information Technology (BSIT)',
-        'Consistent Honor Student'
-      ]
-    },
-    {
-      period: '2023 – 2025',
-      level: 'SENIOR HIGH SCHOOL',
-      school: 'Balayan Senior High School',
-      location: 'Balayan, Batangas',
-      details: [
-        'Science, Technology, Engineering, and Mathematics (STEM) Strand',
-        'Consistent Honor Student'
-      ]
-    },
-    {
-      period: '2019 – 2023',
-      level: 'JUNIOR HIGH SCHOOL',
-      school: 'Core Science Academy',
-      location: 'Balayan, Batangas',
-      details: [
-        'Consistent Honor Student'
-      ]
-    }
-  ]
+const About = () => (
+  <section id="about" className="about">
+    <div className="section-label">01 — GET TO KNOW ME</div>
 
-  const leadership = [
-    {
-      period: 'OCTOBER 2026 – PRESENT',
-      organization: 'Junior Philippine Computer Society – APC',
-      position: 'Vice President Internal'
-    },
-    {
-      period: 'JULY – OCTOBER 2026',
-      organization: 'Junior Philippine Computer Society – APC',
-      position: 'Secretariat Director'
-    },
-    {
-      period: '2025 – 2026',
-      organization: 'Junior Philippine Computer Society – APC',
-      position: 'Operations Officer'
-    },
-    {
-      period: '2023',
-      organization: 'Core Science Academy',
-      position: 'Alumni President – Batch 2023'
-    },
-    {
-      period: '2020 – 2023',
-      organization: 'Class Organization',
-      position: 'Class President'
-    },
-    {
-      period: '2019 – 2020',
-      organization: 'Class Organization',
-      position: 'Class Secretary'
-    }
-  ]
+    <h2 className="section-title">
+      Beyond the <span className="gold-text">Screen.</span>
+    </h2>
 
-  return (
-    <section id="about" className="about">
+    <p className="about-subtitle">
+      A little glimpse of the person behind the code.
+    </p>
 
-      <div className="section-label">
-        01 — GET TO KNOW ME
+    <div className="about-container">
+      <div className="about-intro">
+        <p className="about-greeting">01 / INTRODUCTION</p>
+
+        <h3>Hi, I'm Krisha!</h3>
+
+        <p className="about-description">
+          I'm Mari Krisha Iana Condicion Amoyo, a second-year
+          Bachelor of Science in Information Technology student
+          at Asia Pacific College.
+        </p>
+
+        <p className="about-description">
+          My journey into Information Technology wasn't exactly
+          what I originally planned. I once dreamed of pursuing
+          Accountancy, but as I explored the world of technology,
+          I discovered new interests and possibilities that led
+          me to where I am today.
+        </p>
+
+        <p className="about-description">
+          I'm someone who enjoys exploring different things,
+          especially when they involve numbers, mathematics,
+          logical thinking, and problem-solving. I'm also
+          interested in automation and artificial intelligence,
+          and I'm looking forward to expanding my knowledge
+          and discovering what I can create through technology.
+        </p>
+
+        <p className="about-description">
+          Beyond academics, I enjoy playing Call of Duty: Mobile,
+          cooking, listening to music, and going on morning or
+          evening walks. I also love capturing beautiful sceneries,
+          especially sunsets, the moon, and other little things
+          that catch my eye.
+        </p>
+
+        <p className="about-description">
+          I'm still learning, growing, and figuring out my path
+          in the IT industry, but I'm excited about the
+          opportunities ahead and the things I have yet to discover.
+        </p>
+
+        <div className="about-quote">
+          "Through endless skies, a quiet soul still flies."
+        </div>
       </div>
 
-      <h2 className="section-title">
-        Beyond the <span className="gold-text">Screen.</span>
-      </h2>
+      <div className="about-info-card">
+        <figure className="about-photo">
+          <img
+            src={`${import.meta.env.BASE_URL}images/profile.png`}
+            alt="Mari Krisha Iana Amoyo"
+            width="400"
+            height="500"
+          />
+        </figure>
 
-      <p className="about-subtitle">
-        A little glimpse of the person behind the code.
+        <p className="about-card-label">02 / PERSONAL DETAILS</p>
+
+        {factsData.map(({ id, label, value }) => (
+          <div className="info-item" key={id}>
+            <span>{label}</span>
+            <p>{value}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div className="about-journey">
+      <p className="about-card-label">03 / EDUCATIONAL BACKGROUND</p>
+
+      {educationData.map(({ id, period, level, school, location, details }) => (
+        <div className="journey-item" key={id}>
+          <div className="journey-dot"></div>
+
+          <div>
+            <span>{period} · {level}</span>
+            <h4>{school}</h4>
+            <p>{location}</p>
+
+            {details.map((detail) => (
+              <p key={detail}>• {detail}</p>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div className="about-journey">
+      <p className="about-card-label">
+        04 / LEADERSHIP & ORGANIZATIONAL EXPERIENCE
       </p>
 
-      <div className="about-container">
+      {leadershipData.map(({ id, organization, period, roles }) => (
+        <div className="journey-item" key={id}>
+          <div className="journey-dot"></div>
 
-        {/* INTRODUCTION */}
-        <div className="about-intro">
-          <p className="about-greeting">
-            01 / INTRODUCTION
-          </p>
+          <div>
+            <span>{period}</span>
+            <h4>{organization}</h4>
 
-          <h3>Hi, I'm Krisha!</h3>
-
-          <p className="about-description">
-            I'm Mari Krisha Iana Condicion Amoyo,
-            a second-year Bachelor of Science in
-            Information Technology student at
-            Asia Pacific College.
-          </p>
-
-          <p className="about-description">
-            Originally, I dreamed of pursuing
-            Accountancy. However, my journey in
-            college introduced me to a different
-            world — technology. Now, I'm discovering
-            new interests and finding my own path
-            in the IT field.
-          </p>
-
-          <div className="about-quote">
-            "Through endless skies, a quiet soul still flies."
-          </div>
-        </div>
-
-        {/* PERSONAL DETAILS */}
-        <div className="about-info-card">
-          <p className="about-card-label">
-            02 / PERSONAL DETAILS
-          </p>
-
-          {facts.map((fact, index) => (
-            <div className="info-item" key={index}>
-              <span>{fact.label}</span>
-              <p>{fact.value}</p>
-            </div>
-          ))}
-        </div>
-
-      </div>
-
-      {/* EDUCATIONAL BACKGROUND */}
-      <div className="about-journey">
-
-        <p className="about-card-label">
-          03 / EDUCATIONAL BACKGROUND
-        </p>
-
-        {education.map((item, index) => (
-          <div className="journey-item" key={index}>
-
-            <div className="journey-dot"></div>
-
-            <div>
-              <span>
-                {item.period} · {item.level}
-              </span>
-
-              <h4>{item.school}</h4>
-
-              <p>{item.location}</p>
-
-              {item.details.map((detail, i) => (
-                <p key={i}>• {detail}</p>
+            <ul className="role-list">
+              {roles.map((role) => (
+                <li key={role.id}>
+                  <strong>{role.position}</strong>
+                  <span>{role.period}</span>
+                </li>
               ))}
-            </div>
-
+            </ul>
           </div>
-        ))}
-
-      </div>
-
-      {/* LEADERSHIP EXPERIENCE */}
-      <div className="about-journey">
-
-        <p className="about-card-label">
-          04 / LEADERSHIP & ORGANIZATIONAL EXPERIENCE
-        </p>
-
-        {leadership.map((item, index) => (
-          <div className="journey-item" key={index}>
-
-            <div className="journey-dot"></div>
-
-            <div>
-              <span>{item.period}</span>
-
-              <h4>{item.position}</h4>
-
-              <p>{item.organization}</p>
-            </div>
-
-          </div>
-        ))}
-
-      </div>
-
-    </section>
-  )
-}
+        </div>
+      ))}
+    </div>
+  </section>
+)
 
 export default About

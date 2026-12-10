@@ -1,63 +1,32 @@
-
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback, useTransition } from 'react'
 
 import ProjectCard from './ProjectCard'
 import Modal from './Modal'
+import projectsData from '../data/projectsData'
 
-function Projects() {
+const FILTERS = ['All', ...new Set(projectsData.map((project) => project.category))]
+
+const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeFilter, setActiveFilter] = useState('All')
+  const [visibleFilter, setVisibleFilter] = useState('All')
+  const [isPending, startTransition] = useTransition()
 
-  const projects = [
-    {
-      id: 1,
-      title: 'Personal Portfolio',
-      description: 'A personal website showcasing my profile and skills.',
-      techStack: ['React', 'CSS'],
-      category: 'Web Development',
-      featured: true
-    },
-    {
-      id: 2,
-      title: 'Web Development Project',
-      description: 'A project demonstrating my web development knowledge.',
-      techStack: ['HTML', 'CSS', 'JavaScript'],
-      category: 'Web Development',
-      featured: false
-    },
-    {
-      id: 3,
-      title: 'Creative UI Design',
-      description: 'An exploration of modern and creative interface design.',
-      techStack: ['UI/UX', 'Figma'],
-      category: 'Design',
-      featured: false
-    }
-  ]
-
-  const filters = ['All', 'Web Development', 'Design']
-
-  // MEMOIZED PROJECT FILTERING
-  const filteredProjects = useMemo(() => {
-    return activeFilter === 'All'
-      ? projects
-      : projects.filter(
-          project => project.category === activeFilter
-        )
-  }, [activeFilter])
-
-  // MEMOIZED EVENT HANDLERS
-  const handleSelectProject = useCallback((project) => {
-    setSelectedProject(project)
-  }, [])
-
-  const handleCloseModal = useCallback(() => {
-    setSelectedProject(null)
-  }, [])
+  // Cached filtering
+  const filteredProjects = useMemo(
+    () =>
+      visibleFilter === 'All'
+        ? projectsData
+        : projectsData.filter((project) => project.category === visibleFilter),
+    [visibleFilter]
+  )
 
   const handleFilterChange = useCallback((filter) => {
-    setActiveFilter(filter)
+    setActiveFilter(filter) // urgent: button highlight
+    startTransition(() => setVisibleFilter(filter)) // non-blocking: list update
   }, [])
+
+  const handleCloseModal = useCallback(() => setSelectedProject(null), [])
 
   return (
     <section id="projects">
@@ -67,15 +36,12 @@ function Projects() {
         Featured <span className="gold-text">Projects.</span>
       </h2>
 
-      {/* PROJECT FILTERS */}
-      <div className="project-filters">
-        {filters.map(filter => (
+      <div className="filter-bar" role="group" aria-label="Filter projects by category">
+        {FILTERS.map((filter) => (
           <button
             key={filter}
             type="button"
-            className={
-              activeFilter === filter ? 'active' : ''
-            }
+            className={activeFilter === filter ? 'active' : ''}
             onClick={() => handleFilterChange(filter)}
             aria-pressed={activeFilter === filter}
           >
@@ -84,38 +50,28 @@ function Projects() {
         ))}
       </div>
 
-      {/* PROJECT CARDS */}
-      <div className="project-grid">
+      <div className={`project-grid ${isPending ? 'is-pending' : ''}`}>
         {filteredProjects.length > 0 ? (
-          filteredProjects.map(project => (
+          filteredProjects.map((project) => (
             <ProjectCard
               key={project.id}
               {...project}
-              onSelect={() => handleSelectProject(project)}
-            />
+              onSelect={() => setSelectedProject(project)}
+            >
+              <small className="project-meta">{project.techStack.length} technologies used</small>
+            </ProjectCard>
           ))
         ) : (
           <p>No projects found.</p>
         )}
       </div>
 
-      {/* PROJECT MODAL */}
-      <Modal
-        isOpen={!!selectedProject}
-        onClose={handleCloseModal}
-        projectTitle={selectedProject?.title}
-      >
+      <Modal isOpen={!!selectedProject} onClose={handleCloseModal} title={selectedProject?.title}>
         {selectedProject && (
           <>
             <p>{selectedProject.description}</p>
-
-            <p>
-              Technologies: {selectedProject.techStack.join(', ')}
-            </p>
-
-            <p>
-              Category: {selectedProject.category}
-            </p>
+            <p>Technologies: {selectedProject.techStack.join(', ')}</p>
+            <p>Category: {selectedProject.category}</p>
           </>
         )}
       </Modal>

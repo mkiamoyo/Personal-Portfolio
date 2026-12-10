@@ -1,34 +1,37 @@
-import React, {
-  useState,
-  useRef,
-  forwardRef
-} from 'react'
+import { useState, useRef, useId, forwardRef } from 'react'
 
-// Reusable input component using forwardRef
-const FormInput = forwardRef(
-  ({ label, ...props }, ref) => {
-    return (
-      <div className="form-field">
-        <label>{label}</label>
-        <input ref={ref} {...props} />
-      </div>
-    )
-  }
-)
+// Reusable input with forwardRef (label is linked with useId)
+const FormInput = forwardRef(({ label, id, ...props }, ref) => {
+  const autoId = useId()
+  const inputId = id ?? autoId
+
+  return (
+    <div className="form-field">
+      <label htmlFor={inputId}>{label}</label>
+      <input id={inputId} ref={ref} {...props} />
+    </div>
+  )
+})
 
 FormInput.displayName = 'FormInput'
 
-function ContactForm() {
-  const nameInputRef = useRef(null)
+const EMPTY_FORM = {
+  name: '',
+  email: '',
+  category: '',
+  rating: '',
+  message: '',
+  subscribe: false
+}
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    category: '',
-    message: '',
-    subscribe: false,
-    contactMethod: ''
-  })
+const RATINGS = ['Excellent', 'Good', 'Needs improvement']
+
+const ContactForm = () => {
+  const nameInputRef = useRef(null)
+  const nextEntryId = useRef(1)
+
+  const [formData, setFormData] = useState(EMPTY_FORM)
+  const [entries, setEntries] = useState([]) // session only - nothing is saved
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -42,150 +45,136 @@ function ContactForm() {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    const {
-      name,
-      email,
-      category,
-      message,
-      subscribe,
-      contactMethod
-    } = formData
+    const { name, email, category, rating, message, subscribe } = formData
 
-    alert(`
-Thank you, ${name}!
+    alert(`Thank you, ${name}!
 
 Your message has been submitted.
 
 Email: ${email}
-Subject: ${category}
-Preferred Contact: ${contactMethod}
-Subscribed: ${subscribe ? 'Yes' : 'No'}
+Type: ${category}
+Portfolio rating: ${rating}
+Agreed to be contacted: ${subscribe ? 'Yes' : 'No'}
 
-Message: ${message}
-    `)
+Message: ${message}`)
 
-    setFormData({
-      name: '',
-      email: '',
-      category: '',
-      message: '',
-      subscribe: false,
-      contactMethod: ''
-    })
-
+    setEntries((prev) => [{ id: nextEntryId.current++, ...formData }, ...prev])
+    setFormData(EMPTY_FORM)
     nameInputRef.current?.focus()
   }
 
   return (
-    <form
-      className="contact-form"
-      onSubmit={handleSubmit}
-    >
-
-      {/* TEXT INPUT */}
-      <FormInput
-        ref={nameInputRef}
-        label="Your Name"
-        type="text"
-        name="name"
-        placeholder="Enter your name"
-        value={formData.name}
-        onChange={handleChange}
-        required
-      />
-
-      {/* EMAIL INPUT */}
-      <FormInput
-        label="Your Email"
-        type="email"
-        name="email"
-        placeholder="Enter your email"
-        value={formData.email}
-        onChange={handleChange}
-        required
-      />
-
-      {/* SELECT */}
-      <div className="form-field">
-        <label htmlFor="category">Subject</label>
-
-        <select
-          id="category"
-          name="category"
-          value={formData.category}
+    <>
+      <form className="contact-form" onSubmit={handleSubmit}>
+        <FormInput
+          ref={nameInputRef}
+          label="Your Name"
+          type="text"
+          name="name"
+          placeholder="Enter your name"
+          value={formData.name}
           onChange={handleChange}
-          required
-        >
-          <option value="">Select a subject</option>
-          <option value="Collaboration">Collaboration</option>
-          <option value="Project Inquiry">Project Inquiry</option>
-          <option value="General Inquiry">General Inquiry</option>
-        </select>
-      </div>
-
-      {/* RADIO BUTTONS */}
-      <div className="form-field">
-        <label>Preferred Contact Method</label>
-
-        <div className="form-options">
-          <label>
-            <input
-              type="radio"
-              name="contactMethod"
-              value="Email"
-              checked={formData.contactMethod === 'Email'}
-              onChange={handleChange}
-              required
-            />
-            Email
-          </label>
-
-          <label>
-            <input
-              type="radio"
-              name="contactMethod"
-              value="Phone"
-              checked={formData.contactMethod === 'Phone'}
-              onChange={handleChange}
-            />
-            Phone
-          </label>
-        </div>
-      </div>
-
-      {/* TEXTAREA */}
-      <div className="form-field">
-        <label htmlFor="message">Your Message</label>
-
-        <textarea
-          id="message"
-          name="message"
-          placeholder="Write your message here..."
-          rows="5"
-          value={formData.message}
-          onChange={handleChange}
+          autoComplete="name"
           required
         />
-      </div>
 
-      {/* CHECKBOX */}
-      <div className="form-field checkbox-field">
-        <label>
-          <input
-            type="checkbox"
-            name="subscribe"
-            checked={formData.subscribe}
+        <FormInput
+          label="Your Email"
+          type="email"
+          name="email"
+          placeholder="Enter your email"
+          value={formData.email}
+          onChange={handleChange}
+          autoComplete="email"
+          required
+        />
+
+        <div className="form-field">
+          <label htmlFor="category">Message Type</label>
+
+          <select
+            id="category"
+            name="category"
+            value={formData.category}
             onChange={handleChange}
+            required
+          >
+            <option value="">Select a type</option>
+            <option value="Guestbook Comment">Guestbook Comment</option>
+            <option value="Survey Feedback">Survey Feedback</option>
+            <option value="Collaboration">Collaboration</option>
+            <option value="Project Inquiry">Project Inquiry</option>
+          </select>
+        </div>
+
+        <fieldset className="form-field">
+          <legend>How would you rate this portfolio?</legend>
+
+          <div className="form-options">
+            {RATINGS.map((option, index) => (
+              <label key={option}>
+                <input
+                  type="radio"
+                  name="rating"
+                  value={option}
+                  checked={formData.rating === option}
+                  onChange={handleChange}
+                  required={index === 0}
+                />
+                {option}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="form-field">
+          <label htmlFor="message">Your Message</label>
+
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Write your message here..."
+            rows="5"
+            value={formData.message}
+            onChange={handleChange}
+            required
           />
-          I agree to be contacted regarding my inquiry.
-        </label>
-      </div>
+        </div>
 
-      <button type="submit" className="btn-primary">
-        Send Message ↗
-      </button>
+        <div className="form-field checkbox-field">
+          <label>
+            <input
+              type="checkbox"
+              name="subscribe"
+              checked={formData.subscribe}
+              onChange={handleChange}
+            />
+            I agree to be contacted regarding my message.
+          </label>
+        </div>
 
-    </form>
+        <button type="submit" className="btn-primary">
+          Send Message ↗
+        </button>
+      </form>
+
+      {entries.length > 0 && (
+        <div className="guest-entries">
+          <h2>Guestbook entries</h2>
+          <p className="guest-note">Shown for this visit only. Nothing is saved.</p>
+
+          <ul>
+            {entries.map((entry) => (
+              <li key={entry.id}>
+                <strong>{entry.name}</strong>
+                <span>{entry.category} · {entry.rating}</span>
+                <p>{entry.message}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
   )
 }
 

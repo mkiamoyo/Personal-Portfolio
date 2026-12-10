@@ -1,40 +1,50 @@
+/* CSS Module: class names are scoped to PageHeader */
 .header {
+  margin-bottom: 40px;
+}
+
+.crumbs {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 20px 8%;
-  background: rgba(5, 11, 24, 0.9);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  gap: 10px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: white;
-}
-
-.logo span {
-  color: #F5B82E;
-}
-
-.navigation {
-  display: flex;
-  gap: 25px;
-}
-
-.navigation a {
-  color: #A4B2C8;
+.crumbs a {
+  color: var(--aurora-green);
   text-decoration: none;
-  transition: color 0.3s ease;
 }
 
-.navigation a:hover {
-  color: #F5B82E;
+.crumbs a:hover,
+.crumbs a:focus-visible {
+  color: var(--apc-gold);
+  text-decoration: underline;
 }
 
-@media (max-width: 768px) {
-  .navigation {
-    flex-direction: column;
-  }
+.eyebrow {
+  margin-bottom: 15px;
+  color: var(--apc-gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.highlight {
+  color: var(--apc-gold);
+}
+
+.description {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
 }

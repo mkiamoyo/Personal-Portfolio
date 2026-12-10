@@ -1,13 +1,12 @@
 import { useEffect } from 'react'
 
-function withLogger(WrappedComponent, componentName = 'Component') {
-  function WithLogger(props) {
-
+// Higher-Order Component: adds mount/unmount logging (dev only) to any component
+const withLogger = (WrappedComponent, componentName = 'Component') => {
+  const WithLogger = (props) => {
     useEffect(() => {
-      console.log(`${componentName} mounted`)
-
+      if (import.meta.env.DEV) console.log(`${componentName} mounted`)
       return () => {
-        console.log(`${componentName} unmounted`)
+        if (import.meta.env.DEV) console.log(`${componentName} unmounted`)
       }
     }, [])
 
@@ -15,7 +14,6 @@ function withLogger(WrappedComponent, componentName = 'Component') {
   }
 
   WithLogger.displayName = `withLogger(${componentName})`
-
   return WithLogger
 }
 

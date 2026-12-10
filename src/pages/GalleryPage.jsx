@@ -1,11 +1,5 @@
 import Gallery from '../components/Gallery'
 
-function GalleryPage() {
-  return (
-    <main>
-      <Gallery />
-    </main>
-  )
-}
+const GalleryPage = () => <Gallery />
 
 export default GalleryPage

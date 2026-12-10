@@ -1,11 +1,5 @@
 import Contact from '../components/Contact'
 
-function ContactPage() {
-  return (
-    <main>
-      <Contact />
-    </main>
-  )
-}
+const ContactPage = () => <Contact />
 
 export default ContactPage

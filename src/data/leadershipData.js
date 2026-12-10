@@ -1,33 +1,31 @@
 const leadershipData = [
   {
     id: 1,
-    organization: 'Class Organization',
-    position: 'Class Secretary',
-    years: '2019–2020'
+    organization: 'Junior Philippine Computer Society – APC',
+    period: '2025 – PRESENT',
+    roles: [
+      { id: 1, position: 'Vice President Internal', period: 'OCTOBER 2026 – PRESENT' },
+      { id: 2, position: 'Secretariat Director', period: 'JULY – OCTOBER 2026' },
+      { id: 3, position: 'Operations Officer', period: '2025 – 2026' }
+    ]
   },
   {
     id: 2,
-    organization: 'Class Organization',
-    position: 'Class President',
-    years: '2020–2023'
+    organization: 'Microsoft Community – APC',
+    period: '2025 – 2026',
+    roles: [
+      { id: 1, position: 'Marketing Officer', period: '2025 – 2026' }
+    ]
   },
   {
     id: 3,
-    organization: 'Junior Philippine Computer Society - APC',
-    position: 'Operations Officer',
-    years: '2025–2026'
-  },
-  {
-    id: 4,
-    organization: 'Junior Philippine Computer Society - APC',
-    position: 'Secretariat Director',
-    years: 'July–October 2026'
-  },
-  {
-    id: 5,
-    organization: 'Junior Philippine Computer Society - APC',
-    position: 'Vice President for Internal Affairs',
-    years: 'October 2026–Present'
+    organization: 'Core Science Academy',
+    period: '2019 – 2023',
+    roles: [
+      { id: 1, position: 'Alumni President – Batch 2023', period: '2023' },
+      { id: 2, position: 'Class President', period: '2020 – 2023' },
+      { id: 3, position: 'Class Secretary', period: '2019 – 2020' }
+    ]
   }
 ]
 

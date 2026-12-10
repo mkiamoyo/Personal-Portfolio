@@ -1,6 +1,9 @@
 import {
   useState,
+  useEffect,
   useCallback,
+  useContext,
+  useMemo,
   lazy,
   Suspense
 } from 'react'
@@ -9,141 +12,130 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate
+  Navigate,
+  useLocation
 } from 'react-router-dom'
 
-import { useTheme } from './context/ThemeContext'
+import { ThemeContext } from './context/ThemeContext'
 
 import Intro from './components/Intro'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
 import Footer from './components/Footer'
 import LegacyBadge from './components/LegacyBadge'
-
-// LAZY-LOADED COMPONENTS
-const Projects = lazy(() => import('./components/Projects'))
-const Gallery = lazy(() => import('./components/Gallery'))
-const Contact = lazy(() => import('./components/Contact'))
 
 import './App.css'
 import './Theme.css'
 
-// LOADING COMPONENT
-function LoadingScreen() {
-  return (
-    <div className="section-label">
-      Loading content...
-    </div>
-  )
+// LAZY-LOADED PAGES
+const Home = lazy(() => import('./pages/Home'))
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const SkillsPage = lazy(() => import('./pages/SkillsPage.jsx'))
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
+const GalleryPage = lazy(() => import('./pages/GalleryPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const CreditsPage = lazy(() => import('./pages/CreditsPage'))
+
+const PAGE_TITLES = {
+  '/': 'Home',
+  '/about': 'About',
+  '/skills': 'Skills',
+  '/projects': 'Projects',
+  '/gallery': 'Gallery',
+  '/contact': 'Contact & Guestbook',
+  '/credits': 'Resources & Credits'
 }
 
-// HOME PAGE
-function HomePage() {
-  return (
-    <>
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-    </>
-  )
-}
+const LoadingScreen = () => (
+  <div className="section-label" role="status">
+    Loading content...
+  </div>
+)
 
-function AppContent() {
+const AppContent = () => {
   const [showIntro, setShowIntro] = useState(true)
   const [showPortfolio, setShowPortfolio] = useState(false)
 
-  const { darkMode } = useTheme()
+  const { darkMode } = useContext(ThemeContext)
+  const { pathname } = useLocation()
 
-  // ENTER PORTFOLIO
+  // Dynamic document title
+  useEffect(() => {
+    const page = showIntro ? 'Welcome' : PAGE_TITLES[pathname] ?? 'Home'
+    document.title = `${page} | Mari Krisha Iana Amoyo`
+  }, [pathname, showIntro])
+
+  // Always start at the top when the page changes
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   const enterPortfolio = useCallback(() => {
     setShowIntro(false)
     setShowPortfolio(true)
   }, [])
 
-  // REPLAY CINEMATIC INTRO
   const replayIntro = useCallback(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    })
-
+    window.scrollTo({ top: 0, behavior: 'smooth' })
     setShowIntro(true)
     setShowPortfolio(false)
   }, [])
 
+  // CSS-in-JS: theme-dependent custom properties consumed by aurora.scss
+  const themeStyle = useMemo(
+    () => ({
+      '--aurora-opacity': darkMode ? 0.2 : 0.08,
+      '--glow-color': darkMode
+        ? 'rgba(72, 214, 176, 0.28)'
+        : 'rgba(0, 51, 102, 0.14)'
+    }),
+    [darkMode]
+  )
+
   return (
     <>
-      {/* CINEMATIC INTRO */}
-      {showIntro && (
-        <Intro onEnter={enterPortfolio} />
-      )}
+      {showIntro && <Intro onEnter={enterPortfolio} />}
 
-      {/* MAIN PORTFOLIO */}
       <div
-        className={`portfolio ${
-          darkMode ? 'dark-mode' : 'light-mode'
-        } ${
-          showPortfolio
-            ? 'portfolio-visible'
-            : 'portfolio-hidden'
+        style={themeStyle}
+        className={`portfolio ${darkMode ? 'dark-mode' : 'light-mode'} ${
+          showPortfolio ? 'portfolio-visible' : 'portfolio-hidden'
         }`}
       >
-
-        {/* BACKGROUND EFFECTS */}
         <div className="aurora aurora-one"></div>
         <div className="aurora aurora-two"></div>
+        <div className="aurora aurora-three"></div>
         <div className="stars"></div>
 
-        {/* LEGACY BADGE */}
-        <LegacyBadge />
+        <a href="#main-content" className="skip-link">Skip to content</a>
 
-        {/* NAVBAR */}
+        <LegacyBadge />
         <Navbar onReplayIntro={replayIntro} />
 
-        {/* ROUTED PAGES */}
-        <main>
+        <main id="main-content">
           <Suspense fallback={<LoadingScreen />}>
             <Routes>
-              <Route
-                path="/"
-                element={<HomePage />}
-              />
-
-              <Route
-                path="/gallery"
-                element={<Gallery />}
-              />
-
-              <Route
-                path="/contact"
-                element={<Contact />}
-              />
-
-              <Route
-                path="*"
-                element={<Navigate to="/" replace />}
-              />
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/skills" element={<SkillsPage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/credits" element={<CreditsPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
         </main>
 
-        {/* FOOTER */}
         <Footer />
-
       </div>
     </>
   )
 }
 
-function App() {
-  return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
-  )
-}
+const App = () => (
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <AppContent />
+  </BrowserRouter>
+)
 
 export default App

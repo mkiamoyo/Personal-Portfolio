@@ -1,54 +1,66 @@
 // ========================================
 // APC BRAND COLORS
 // ========================================
-
 $apc-blue: #003366;
 $apc-gold: #F2A900;
 
 // ========================================
-// BACKGROUND COLORS
+// BACKGROUND / TEXT COLORS
 // ========================================
-
 $night: #050B18;
 $dark-blue: #081426;
 $white: #F4F7FC;
 $muted: #A4B2C8;
 
 // ========================================
-// ACCENT COLORS
+// NORTHERN LIGHTS ACCENTS
 // ========================================
-
 $aurora-green: #48D6B0;
 $aurora-purple: #8B78E8;
+$aurora-blue: #4FA3FF;
 
 // ========================================
-// CARD STYLES
+// LINK STATES (link / visited / hover / active)
 // ========================================
+$link-color: $aurora-green;
+$link-visited: #B9A8FF;
+$link-hover: $apc-gold;
+$link-active: #C98A00;
 
+// ========================================
+// CARDS, TYPOGRAPHY, MOTION, BREAKPOINTS
+// ========================================
 $card-bg: rgba(255, 255, 255, 0.04);
 $border-color: rgba(255, 255, 255, 0.09);
-
 $border-radius: 14px;
 $card-padding: 28px;
-
-// ========================================
-// TYPOGRAPHY
-// ========================================
 
 $font-primary: 'DM Sans', sans-serif;
 $font-heading: 'Playfair Display', serif;
 
-// ========================================
-// TRANSITIONS
-// ========================================
-
 $transition-default: 0.3s ease;
 $transition-smooth: 0.5s ease;
-
-// ========================================
-// RESPONSIVE BREAKPOINTS
-// ========================================
 
 $mobile: 480px;
 $tablet: 768px;
 $desktop: 1024px;
+
+// Aurora ribbons used by aurora.scss (@each)
+$aurora-ribbons: (
+  one: (color: $aurora-green, top: 60px, left: -15%, delay: 0s),
+  two: (color: $aurora-purple, top: 420px, left: 25%, delay: 3s),
+  three: (color: $aurora-blue, top: 820px, left: -20%, delay: 6s)
+);
+
+// ========================================
+// MIXINS
+// ========================================
+@mixin below($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin glow($color, $alpha: 0.3) {
+  box-shadow: 0 14px 40px rgba($color, $alpha);
+}

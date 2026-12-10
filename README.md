@@ -1,16 +1,35 @@
-# React + Vite
+# Mari Krisha Iana Amoyo | Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+MOBPROG midterm project (Asia Pacific College). A northern-lights themed personal profile built with React, mixed with the APC blue (`#003366`) and gold (`#F2A900`) colors.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # development
+npm run build    # production build
+```
 
-## React Compiler
+Deploy on Vercel (`vercel.json` rewrites all routes to `index.html` so `/gallery` and `/contact` work on refresh).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Pages
 
-## Expanding the ESLint configuration
+- `/` Home (Hero, About, Skills, Projects with filter and modal)
+- `/gallery` Picture gallery (reusable `GalleryCard`, category filter, keyboard lightbox)
+- `/contact` Contact / Survey / Guestbook form (no data is saved)
+- `/credits` Resource documentation table
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Replacing placeholders
+
+- Gallery: replace `public/gallery/photo-01.svg` to `photo-12.svg` (or edit `src/data/galleryData.js`).
+- Profile photo: `public/images/profile-placeholder.svg`.
+
+## Personal research features
+
+1. Theme persistence with `localStorage` (try/catch safe) via `useReducer` + Context.
+2. Accessible lightbox: portal, Escape to close, arrow-key navigation, focus restore.
+3. Cinematic intro and animated aurora with `prefers-reduced-motion` support.
+
+## Resources
+
+See the in-site `/credits` page (React, Vite, React Router, Sass, react-icons, Google Fonts, W3C validators).

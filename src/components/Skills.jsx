@@ -1,72 +1,36 @@
-function Skills() {
-  const skillGroups = [
-    {
-      title: 'Frontend Development',
-      skills: [
-        'HTML',
-        'CSS',
-        'JavaScript',
-        'React',
-        'Responsive Design'
-      ]
-    },
-    {
-      title: 'Programming & Database',
-      skills: [
-        'Java',
-        'Python',
-        'C++',
-        'MySQL'
-      ]
-    },
-    {
-      title: 'Tools & Technologies',
-      skills: [
-        'Git',
-        'GitHub',
-        'VS Code',
-        'Figma'
-      ]
-    },
-    {
-      title: 'Currently Learning',
-      skills: [
-        'Advanced React',
-        'UI/UX Design',
-        'React Hooks',
-        'Sass / SCSS'
-      ]
-    }
-  ]
 
-  return (
-    <section id="skills">
-      <p className="section-label">WHAT I KNOW</p>
+/* eslint-disable react-refresh/only-export-components */
+import skillsData from '../data/skillsData'
+import withLogger from '../hoc/withLogger'
 
-      <h2 className="section-title">
-        Skills & <span className="gold-text">Technologies.</span>
-      </h2>
+const Skills = () => (
+  <section id="skills">
+    <p className="section-label">WHAT I KNOW</p>
 
-      <p className="hero-description">
-        Technologies and tools I use as I continue
-        learning and growing in the field of IT.
-      </p>
+    <h2 className="section-title">
+      Skills & <span className="gold-text">Technologies.</span>
+    </h2>
 
-      <div className="skills-grid">
-        {skillGroups.map((group) => (
-          <div className="skill-card" key={group.title}>
-            <h3>{group.title}</h3>
+    <p className="hero-description">
+      A collection of programming languages, technologies, and
+      tools I have explored and used through academic activities,
+      projects, and hands-on learning experiences.
+    </p>
 
-            <div className="skill-tags">
-              {group.skills.map((skill) => (
-                <span key={skill}>{skill}</span>
-              ))}
-            </div>
+    <div className="skills-grid">
+      {skillsData.map(({ id, category, skills }) => (
+        <div className="skill-card" key={id}>
+          <h3>{category}</h3>
+
+          <div className="skill-tags">
+            {skills.map((skill) => (
+              <span key={skill}>{skill}</span>
+            ))}
           </div>
-        ))}
-      </div>
-    </section>
-  )
-}
+        </div>
+      ))}
+    </div>
+  </section>
+)
 
-export default Skills
+export default withLogger(Skills, 'Skills')

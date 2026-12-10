@@ -1,37 +1,44 @@
-function ProjectCard({
+const ProjectCard = ({
   title,
   description,
   techStack = [],
+  category,
   onSelect,
-  featured = false
-}) {
-  // JSX IF STATEMENT
+  featured = false,
+  children
+}) => {
+
+  // JSX IF STATEMENT (handled before return)
   if (!title || !description) {
     return null
   }
 
+  // CSS-in-JS: dynamic style object
+  const cardStyle = {
+    borderColor: featured ? '#F2A900' : undefined,
+    boxShadow: featured ? '0 0 32px rgba(72, 214, 176, 0.18)' : undefined
+  }
+
   return (
-    <article
-      className={`project-card ${featured ? 'featured' : ''}`}
-      style={{
-        borderColor: featured ? '#F2A900' : undefined
-      }}
-    >
+    <article className={`project-card ${featured ? 'featured' : ''}`} style={cardStyle}>
       <div className="project-icon">✦</div>
 
-      <h3>{title}</h3>
+      <span className={featured ? 'project-badge project-badge-featured' : 'project-badge'}>
+        {featured ? '★ Featured' : category}
+      </span>
 
+      <h3>{title}</h3>
       <p>{description}</p>
 
       <div className="project-tech">
         {techStack.length > 0 ? (
-          techStack.map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))
+          techStack.map((tech) => <span key={tech}>{tech}</span>)
         ) : (
           <span>No technologies listed</span>
         )}
       </div>
+
+      {children}
 
       <button
         className="project-button"
