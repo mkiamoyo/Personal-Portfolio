@@ -1669,7 +1669,7 @@ section {
 .intro-logo.logo-revealed {
   opacity: 1;
   transform: scale(1);
-  filter: blur(0);
+  filter: blur(0px);
 }
 
 /* GOLD DIVIDER REVEAL */
@@ -1728,7 +1728,7 @@ section {
 .intro-title-reveal.title-visible {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
+  filter: blur(0px);
 }
 
 /* DESCRIPTION REVEAL */
@@ -1973,7 +1973,7 @@ a:focus-visible {
 .intro-logo.logo-revealed {
   opacity: 1;
   transform: scale(1);
-  filter: blur(0);
+  filter: blur(0px);
 }
 
 /* GOLD DIVIDER REVEAL */
@@ -2032,7 +2032,7 @@ a:focus-visible {
 .intro-title-reveal.title-visible {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
+  filter: blur(0px);
 }
 
 /* DESCRIPTION REVEAL */

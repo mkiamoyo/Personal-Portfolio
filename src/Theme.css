@@ -799,11 +799,11 @@ html[data-theme="dark"]::-webkit-scrollbar-thumb {
 @keyframes nightCurtain {
   from {
     transform: translateX(-3%) skewX(-4deg) scaleY(0.95);
-    filter: blur(16px) hue-rotate(0deg);
+    filter: blur(16px);
   }
   to {
     transform: translateX(3%) skewX(4deg) scaleY(1.12);
-    filter: blur(20px) hue-rotate(35deg);
+    filter: blur(20px);
   }
 }
 
